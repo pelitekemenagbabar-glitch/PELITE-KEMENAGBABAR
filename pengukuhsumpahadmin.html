@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Permohonan Pengukuhan Sumpah - PTSP Kemenag Kab. Bangka Barat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('bg body.jpg') center/cover no-repeat fixed;
+            color: #333;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #1a3c1f url('navbar image.png') center/cover no-repeat;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: #f0f4f0;
+            padding: 4px;
+        }
+
+        .navbar-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffd700;
+            line-height: 1.3;
+        }
+
+        .navbar-title small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.7rem;
+            color: #ffeaa7;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        /* ===== Tombol Dashboard ===== */
+        .btn-dashboard-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #1a5e2a;
+            border: 1.5px solid #1a5e2a;
+            border-radius: 999px;
+            padding: 9px 18px;
+            color: #ffd700;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-dashboard-nav:hover {
+            background: #164f24;
+            border-color: #164f24;
+        }
+
+        .btn-dashboard-nav svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        /* ===== Admin Trigger (foto admin) ===== */
+        .admin-trigger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 215, 0, 0.55);
+            border-radius: 999px;
+            padding: 4px 14px 4px 4px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .admin-trigger:hover,
+        .admin-trigger.active {
+            background: rgba(255, 215, 0, 0.18);
+            border-color: #ffd700;
+        }
+
+        .admin-trigger-photo {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #f0f4f0;
+            border: 2px solid #ffd700;
+            flex-shrink: 0;
+        }
+
+        .admin-trigger-name {
+            color: #ffeaa7;
+            font-size: 0.85rem;
+            font-weight: 600;
+            max-width: 120px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .admin-trigger-arrow {
+            width: 12px;
+            height: 12px;
+            fill: #ffd700;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .admin-trigger.active .admin-trigger-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* ===== Popover ===== */
+        .admin-popover {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 260px;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.22s ease;
+            z-index: 1100;
+        }
+
+        .admin-popover.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .admin-popover::before {
+            content: '';
+            position: absolute;
+            top: -7px;
+            right: 22px;
+            width: 14px;
+            height: 14px;
+            background: #ffffff;
+            transform: rotate(45deg);
+            border-radius: 3px 0 0 0;
+        }
+
+        .admin-popover-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 16px;
+            background: #1a5e2a url('navbar image.png') center/cover no-repeat;
+        }
+
+        .admin-popover-photo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffd700;
+            background: #f0f4f0;
+            flex-shrink: 0;
+        }
+
+        .admin-popover-info {
+            min-width: 0;
+        }
+
+        .admin-popover-info .name {
+            color: #ffd700;
+            font-size: 0.95rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .admin-popover-info .nip {
+            color: #ffeaa7;
+            font-size: 0.75rem;
+            margin-top: 2px;
+        }
+
+        .admin-popover-menu {
+            padding: 8px;
+        }
+
+        .admin-popover-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            border: none;
+            background: none;
+            text-align: left;
+            padding: 11px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .admin-popover-item svg {
+            width: 18px;
+            height: 18px;
+            fill: #1a5e2a;
+            flex-shrink: 0;
+        }
+
+        .admin-popover-item:hover {
+            background: #eef6ee;
+        }
+
+        .admin-popover-divider {
+            height: 1px;
+            background: #eef2ee;
+            margin: 4px 0;
+        }
+
+        .admin-popover-item.logout {
+            color: #d64545;
+        }
+
+        .admin-popover-item.logout svg {
+            fill: #d64545;
+        }
+
+        .admin-popover-item.logout:hover {
+            background: #fdeaea;
+        }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header-bar {
+            margin-top: 64px;
+            width: 100%;
+            padding: 22px 24px 4px;
+        }
+
+        .page-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .page-header-inner h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1a5e2a;
+        }
+
+        .page-header-inner p {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            padding: 14px 24px 32px;
+            max-width: 1200px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pengukuh-container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid #eef2ee;
+            overflow: hidden;
+        }
+
+        /* ========== TAB ========== */
+        .pengukuh-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 12px 12px 0;
+            border-bottom: 1px solid #eef2ee;
+            scrollbar-width: thin;
+        }
+
+        .pengukuh-tabs::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .pengukuh-tabs::-webkit-scrollbar-thumb {
+            background: #cfe0cf;
+            border-radius: 4px;
+        }
+
+        .pengukuh-tab-btn {
+            flex: 0 0 auto;
+            border: none;
+            background: #f2f6f2;
+            color: #4a5a4a;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 11px 20px;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            margin-bottom: -1px;
+        }
+
+        .pengukuh-tab-btn:hover {
+            background: #e5efe5;
+            color: #1a5e2a;
+        }
+
+        .pengukuh-tab-btn.active {
+            background: #1a5e2a;
+            color: #ffd700;
+        }
+
+        .pengukuh-tab-panel {
+            display: none;
+            padding: 24px 20px 28px;
+        }
+
+        .pengukuh-tab-panel.active {
+            display: block;
+        }
+
+        .pengukuh-empty-state {
+            text-align: center;
+            padding: 48px 16px;
+            color: #8a988a;
+        }
+
+        .pengukuh-empty-state svg {
+            width: 48px;
+            height: 48px;
+            fill: #cfe0cf;
+            margin-bottom: 12px;
+        }
+
+        .pengukuh-empty-state p {
+            font-size: 0.9rem;
+        }
+
+        /* ========== TABEL DATA PERMOHONAN ========== */
+        .pengukuh-table-scroll {
+            overflow-x: auto;
+        }
+
+        .pengukuh-data-table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+
+        .pengukuh-data-table th,
+        .pengukuh-data-table td {
+            border: 1px solid #e4eae4;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .pengukuh-data-table thead th {
+            background: #1a5e2a;
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+        }
+
+        .pengukuh-data-table th:first-child,
+        .pengukuh-data-table td:first-child {
+            width: 44px;
+            text-align: center;
+        }
+
+        .pengukuh-data-table td:last-child {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .pengukuh-data-table tbody tr:nth-child(even) {
+            background: #f7faf7;
+        }
+
+        .pengukuh-data-table tbody tr:hover {
+            background: #eef6ee;
+        }
+
+        /* ========== DROPDOWN STATUS (Aksi) ========== */
+        .status-select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            border: 1.5px solid transparent;
+            border-radius: 999px;
+            padding: 7px 32px 7px 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 12px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23000000' d='M7 10l5 5 5-5z'/></svg>");
+        }
+
+        .status-select:hover {
+            filter: brightness(0.96);
+        }
+
+        .status-select:focus {
+            outline: none;
+            border-color: currentColor;
+        }
+
+        .status-select:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status-select.status-diajukan {
+            background-color: #fff3cd;
+            color: #8a6d00;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%238a6d00' d='M7 10l5 5 5-5z'/></svg>");
+        }
+
+        .status-select.status-proses {
+            background-color: #dbeafe;
+            color: #1450a3;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%231450a3' d='M7 10l5 5 5-5z'/></svg>");
+        }
+
+        .status-select.status-selesai {
+            background-color: #d9f2e0;
+            color: #1a5e2a;
+            background-image: none;
+            padding: 7px 14px;
+            display: inline-block;
+        }
+
+        /* ===== Dropdown Aksi (Tab Selesai: Update / Detail Pengajuan) ===== */
+        .aksi-dropdown-trigger {
+            cursor: pointer;
+            padding-right: 30px;
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 12px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%231a5e2a' d='M7 10l5 5 5-5z'/></svg>") !important;
+        }
+
+        /* Menu dropdown dibuat sebagai elemen global (fixed, di luar container tabel)
+           agar tidak terpotong oleh overflow-x:auto pada .pengukuh-table-scroll */
+        .global-aksi-dropdown-menu {
+            display: none;
+            position: fixed;
+            min-width: 170px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            overflow: hidden;
+            z-index: 5000;
+        }
+
+        .global-aksi-dropdown-menu.open {
+            display: block;
+        }
+
+        .aksi-dropdown-item {
+            display: block;
+            width: 100%;
+            border: none;
+            background: none;
+            text-align: left;
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .aksi-dropdown-item:hover {
+            background: #eef6ee;
+        }
+
+        .aksi-dropdown-item + .aksi-dropdown-item {
+            border-top: 1px solid #f0f2f0;
+        }
+
+        .btn-tindak-lanjut {
+            background: #1a5e2a;
+            color: #ffd700;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 7px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-tindak-lanjut:hover {
+            background: #164f24;
+        }
+
+        /* ========== MODAL DETAIL PERMOHONAN (read only) ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            background: #1a5e2a url('navbar image.png') center/cover no-repeat;
+            color: #ffd700;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .modal-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #ffd700;
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .data-detail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .data-detail-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            padding: 11px 4px;
+            border-bottom: 1px dashed #e8ece8;
+        }
+
+        .data-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-detail-label {
+            flex: 0 0 130px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5a6b5a;
+        }
+
+        .data-detail-value {
+            flex: 1;
+            min-width: 140px;
+            font-size: 0.92rem;
+            color: #222;
+            word-break: break-word;
+            line-height: 1.45;
+        }
+
+        .data-detail-value a {
+            color: #1a5e2a;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .data-detail-value a:hover {
+            text-decoration: underline;
+        }
+
+        .data-detail-subtitle {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #5a6b5a;
+            margin: 14px 0 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .detail-pengukuh-table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 8px;
+        }
+
+        .detail-pengukuh-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .detail-pengukuh-table th,
+        .detail-pengukuh-table td {
+            border: 1px solid #dfe6df;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .detail-pengukuh-table th {
+            background: #1a5e2a;
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .detail-pengukuh-table th:first-child,
+        .detail-pengukuh-table td:first-child {
+            width: 40px;
+            text-align: center;
+        }
+
+        .detail-pengukuh-table tbody tr:nth-child(even) {
+            background: #f7faf7;
+        }
+
+        .detail-pengukuh-table input[type="text"],
+        .detail-pengukuh-table select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #cfd8cf;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            color: #222;
+            background: #fff;
+        }
+
+        .detail-pengukuh-table input[type="text"]:focus,
+        .detail-pengukuh-table select:focus {
+            outline: none;
+            border-color: #1a5e2a;
+        }
+
+        .data-detail-value textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cfd8cf;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            color: #222;
+            resize: vertical;
+            min-height: 60px;
+            line-height: 1.4;
+        }
+
+        .data-detail-value textarea:focus {
+            outline: none;
+            border-color: #1a5e2a;
+        }
+
+        .btn-simpan-pengukuh {
+            display: block;
+            margin: 14px auto 0;
+            background: #1a5e2a;
+            color: #ffd700;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-simpan-pengukuh:hover {
+            background: #164f24;
+        }
+
+        .btn-simpan-pengukuh:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .pengukuh-loading-state {
+            text-align: center;
+            padding: 40px 16px;
+            color: #8a988a;
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">
+            <img
+                src="logo kemenag.png"
+                alt="Logo Kemenag"
+                class="navbar-logo"
+                onerror="this.style.display='none'"
+            >
+            <span class="navbar-title">
+                PTSP Kemenag
+                <small>Kabupaten Bangka Barat</small>
+            </span>
+        </a>
+
+        <div class="navbar-right">
+            <button class="admin-trigger" id="adminTrigger" aria-haspopup="true" aria-expanded="false">
+                <img
+                    src="admin-photo.jpg"
+                    alt="Foto Admin"
+                    class="admin-trigger-photo"
+                    onerror="this.src='https://ui-avatars.com/api/?name=Admin&background=1a5e2a&color=ffd700'"
+                >
+                <span class="admin-trigger-name" id="adminTriggerName">Ahmad Fauzan</span>
+                <svg class="admin-trigger-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+
+            <!-- ===== Popover ===== -->
+            <div class="admin-popover" id="adminPopover">
+                <div class="admin-popover-header">
+                    <img
+                        src="admin-photo.jpg"
+                        alt="Foto Admin"
+                        class="admin-popover-photo"
+                        onerror="this.src='https://ui-avatars.com/api/?name=Admin&background=1a5e2a&color=ffd700'"
+                    >
+                    <div class="admin-popover-info">
+                        <div class="name" id="popoverAdminName">Ahmad Fauzan</div>
+                        <div class="nip" id="popoverAdminNip">NIP. 198501012010011001</div>
+                    </div>
+                </div>
+                <div class="admin-popover-menu">
+                    <a href="#" class="admin-popover-item" id="btnUbahProfil">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        Ubah Profil
+                    </a>
+                    <div class="admin-popover-divider"></div>
+                    <button class="admin-popover-item logout" id="btnLogout">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 13v-2H7V8l-5 4 5 4v-3h9zm3-10H11c-1.1 0-2 .9-2 2v4h2V5h8v14h-8v-4H9v4c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+                        Log Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== JUDUL HALAMAN ==================== -->
+    <div class="page-header-bar">
+        <div class="page-header-inner">
+            <div>
+                <h1>Daftar Permohonan Pengukuhan Sumpah</h1>
+                <p>Kelola dan pantau seluruh permohonan pengukuhan sumpah yang masuk.</p>
+            </div>
+            <a href="adminutama.html" class="btn-dashboard-nav">
+                <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+        <div class="pengukuh-container">
+            <div class="pengukuh-tabs" id="pengukuhTabs">
+                <button class="pengukuh-tab-btn active" data-tab="baru">Pengajuan Baru</button>
+                <button class="pengukuh-tab-btn" data-tab="proses">On Proses</button>
+                <button class="pengukuh-tab-btn" data-tab="selesai">Selesai</button>
+            </div>
+
+            <div class="pengukuh-tab-panel active" id="tabPanelBaru" data-panel="baru">
+                <div class="pengukuh-loading-state" id="loadingBaru">Memuat data...</div>
+                <div class="pengukuh-empty-state" id="emptyBaru" style="display:none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    <p>Belum ada data permohonan baru.</p>
+                </div>
+                <div class="pengukuh-table-scroll" id="tableWrapBaru" style="display:none;">
+                    <table class="pengukuh-data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nomor Permohonan</th>
+                                <th>Nama Pemohon</th>
+                                <th>Instansi</th>
+                                <th>Nama Kegiatan</th>
+                                <th>Tanggal Kegiatan</th>
+                                <th>Tempat Kegiatan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBodyBaru"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="pengukuh-tab-panel" id="tabPanelProses" data-panel="proses">
+                <div class="pengukuh-loading-state" id="loadingProses">Memuat data...</div>
+                <div class="pengukuh-empty-state" id="emptyProses" style="display:none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    <p>Belum ada permohonan yang sedang diproses.</p>
+                </div>
+                <div class="pengukuh-table-scroll" id="tableWrapProses" style="display:none;">
+                    <table class="pengukuh-data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nomor Permohonan</th>
+                                <th>Nama Pemohon</th>
+                                <th>Instansi</th>
+                                <th>Nama Kegiatan</th>
+                                <th>Tanggal Kegiatan</th>
+                                <th>Tempat Kegiatan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBodyProses"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="pengukuh-tab-panel" id="tabPanelSelesai" data-panel="selesai">
+                <div class="pengukuh-loading-state" id="loadingSelesai">Memuat data...</div>
+                <div class="pengukuh-empty-state" id="emptySelesai" style="display:none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    <p>Belum ada permohonan yang selesai.</p>
+                </div>
+                <div class="pengukuh-table-scroll" id="tableWrapSelesai" style="display:none;">
+                    <table class="pengukuh-data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nomor Permohonan</th>
+                                <th>Nama Pemohon</th>
+                                <th>Instansi</th>
+                                <th>Nama Kegiatan</th>
+                                <th>Tanggal Kegiatan</th>
+                                <th>Tempat Kegiatan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBodySelesai"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== MENU DROPDOWN AKSI GLOBAL (Tab Selesai) ==================== -->
+    <div class="global-aksi-dropdown-menu" id="globalAksiDropdownMenu">
+        <button type="button" class="aksi-dropdown-item" id="globalAksiUpdateBtn">Update</button>
+        <button type="button" class="aksi-dropdown-item" id="globalAksiDetailBtn">Detail Pengajuan</button>
+    </div>
+
+    <!-- ==================== MODAL DETAIL PERMOHONAN (READ ONLY) ==================== -->
+    <div class="modal-overlay" id="modalDetailOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalDetailTitle">Detail Permohonan</h2>
+                <button class="modal-close" id="modalDetailClose" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="data-detail-list" id="dataDetailList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== SEMENTARA: data admin diambil dari localStorage (hasil login di index.html) =====
+        // TODO: ganti dengan data session dari Supabase setelah validasi login tersedia
+        (function loadAdminData() {
+            const nama = localStorage.getItem('adminNama') || 'Admin';
+            const nip = localStorage.getItem('adminNip') || '-';
+
+            document.getElementById('adminTriggerName').textContent = nama;
+            document.getElementById('popoverAdminName').textContent = nama;
+            document.getElementById('popoverAdminNip').textContent = nip !== '-' ? `NIP. ${nip}` : 'NIP. -';
+
+            const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(nama)}&background=1a5e2a&color=ffd700`;
+            document.querySelectorAll('.admin-trigger-photo, .admin-popover-photo').forEach(img => {
+                img.onerror = function () { this.src = avatarUrl; };
+            });
+        })();
+
+        const adminTrigger = document.getElementById('adminTrigger');
+        const adminPopover = document.getElementById('adminPopover');
+
+        function toggleAdminPopover() {
+            const isOpen = adminPopover.classList.toggle('open');
+            adminTrigger.classList.toggle('active', isOpen);
+            adminTrigger.setAttribute('aria-expanded', isOpen);
+        }
+
+        function closeAdminPopover() {
+            adminPopover.classList.remove('open');
+            adminTrigger.classList.remove('active');
+            adminTrigger.setAttribute('aria-expanded', 'false');
+        }
+
+        adminTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleAdminPopover();
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!adminPopover.contains(e.target) && !adminTrigger.contains(e.target)) {
+                closeAdminPopover();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAdminPopover();
+        });
+
+        document.getElementById('btnUbahProfil').addEventListener('click', (e) => {
+            e.preventDefault();
+            // TODO: arahkan ke halaman ubah profil
+            closeAdminPopover();
+        });
+
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            // TODO: proses logout admin via Supabase (hapus session/token) sebelum redirect
+            localStorage.removeItem('adminNama');
+            localStorage.removeItem('adminNip');
+            window.location.href = 'index.html';
+        });
+
+        // ========== TAB: Pengajuan Baru / On Proses / Selesai ==========
+        const pengukuhTabs = document.getElementById('pengukuhTabs');
+        const tabPanels = document.querySelectorAll('.pengukuh-tab-panel');
+
+        pengukuhTabs.addEventListener('click', (e) => {
+            const btn = e.target.closest('.pengukuh-tab-btn');
+            if (!btn) return;
+
+            pengukuhTabs.querySelectorAll('.pengukuh-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const target = btn.dataset.tab;
+            tabPanels.forEach(panel => {
+                panel.classList.toggle('active', panel.dataset.panel === target);
+            });
+        });
+
+        // ========== KONFIGURASI SUPABASE ==========
+        const SUPABASE_URL = 'https://fefzlznxavwgruiqgsrz.supabase.co/rest/v1';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZlZnpsem54YXZ3Z3J1aXFnc3J6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2NTE0MjksImV4cCI6MjEwMTIyNzQyOX0.1ANYuQeDfi7_Fa6uMtJsgv212RIm4GV0aEFJ_lraZrY';
+        const SUPABASE_TABLE = 'pengukuhsumpah';
+
+        function escapeHtml(teks) {
+            if (teks === null || teks === undefined) return '';
+            return String(teks)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatTanggalKegiatan(nilai) {
+            if (!nilai) return '-';
+            const d = new Date(nilai);
+            if (isNaN(d.getTime())) return escapeHtml(nilai);
+            return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+        }
+
+        // Kategori tab berdasarkan nilai kolom status
+        function kategoriStatus(status) {
+            const teks = String(status || '').toLowerCase();
+            if (teks.includes('selesai') || teks.includes('disetujui') || teks.includes('terbit')) return 'selesai';
+            if (teks.includes('proses') || teks.includes('tunggu')) return 'proses';
+            return 'baru'; // default: status "Diajukan" atau lainnya masuk Pengajuan Baru
+        }
+
+        function renderTabelPermohonan(kategori, dataList) {
+            const suffix = kategori === 'baru' ? 'Baru' : kategori === 'proses' ? 'Proses' : 'Selesai';
+            const loadingEl = document.getElementById(`loading${suffix}`);
+            const emptyEl = document.getElementById(`empty${suffix}`);
+            const wrapEl = document.getElementById(`tableWrap${suffix}`);
+            const bodyEl = document.getElementById(`tableBody${suffix}`);
+
+            loadingEl.style.display = 'none';
+
+            if (!dataList.length) {
+                wrapEl.style.display = 'none';
+                emptyEl.style.display = 'block';
+                return;
+            }
+
+            emptyEl.style.display = 'none';
+            wrapEl.style.display = 'block';
+
+            bodyEl.innerHTML = dataList.map((row, idx) => {
+                const statusNilai = row.status || 'Diajukan';
+                let aksiHtml;
+                if (kategori === 'proses') {
+                    aksiHtml = `<button class="btn-tindak-lanjut" onclick="tampilkanDetailPermohonan('${escapeHtml(row.nomor_permohonan)}')">Tindak Lanjut</button>`;
+                } else if (kategori === 'selesai') {
+                    aksiHtml = `<button type="button" class="status-select status-selesai aksi-dropdown-trigger" data-nomor="${escapeHtml(row.nomor_permohonan)}" onclick="toggleAksiDropdown(event, this)">${escapeHtml(statusNilai)}</button>`;
+                } else {
+                    aksiHtml = `<select class="status-select ${statusNilai === 'Diajukan' ? 'status-diajukan' : 'status-proses'}" data-nomor="${escapeHtml(row.nomor_permohonan)}" onchange="ubahStatusPermohonan(this)">
+                            <option value="Diajukan" ${statusNilai === 'Diajukan' ? 'selected' : ''}>Diajukan</option>
+                            <option value="On Proses" ${statusNilai !== 'Diajukan' ? 'selected' : ''}>On Proses</option>
+                        </select>`;
+                }
+                return `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td>${escapeHtml(row.nomor_permohonan)}</td>
+                    <td>${escapeHtml(row.nama_pemohon)}</td>
+                    <td>${escapeHtml(row.instansi)}</td>
+                    <td>${escapeHtml(row.nama_kegiatan)}</td>
+                    <td>${formatTanggalKegiatan(row.tanggal)}</td>
+                    <td>${escapeHtml(row.tempat)}</td>
+                    <td>${aksiHtml}</td>
+                </tr>
+            `;
+            }).join('');
+        }
+
+        // ===== Dropdown Aksi (Tab Selesai) =====
+        const globalAksiDropdownMenu = document.getElementById('globalAksiDropdownMenu');
+        const globalAksiUpdateBtn = document.getElementById('globalAksiUpdateBtn');
+        const globalAksiDetailBtn = document.getElementById('globalAksiDetailBtn');
+
+        function tutupAksiDropdown() {
+            globalAksiDropdownMenu.classList.remove('open');
+            delete globalAksiDropdownMenu.dataset.nomor;
+        }
+
+        function toggleAksiDropdown(event, btnEl) {
+            event.stopPropagation();
+            const nomor = btnEl.dataset.nomor;
+
+            // Jika tombol yang sama diklik lagi saat menu terbuka -> tutup
+            if (globalAksiDropdownMenu.classList.contains('open') && globalAksiDropdownMenu.dataset.nomor === nomor) {
+                tutupAksiDropdown();
+                return;
+            }
+
+            const rect = btnEl.getBoundingClientRect();
+            const lebarMenu = 170;
+            let posisiKiri = rect.left;
+            if (posisiKiri + lebarMenu > window.innerWidth - 8) {
+                posisiKiri = Math.max(8, window.innerWidth - lebarMenu - 8);
+            }
+
+            globalAksiDropdownMenu.style.top = `${rect.bottom + 6}px`;
+            globalAksiDropdownMenu.style.left = `${posisiKiri}px`;
+            globalAksiDropdownMenu.dataset.nomor = nomor;
+
+            globalAksiUpdateBtn.onclick = () => {
+                tutupAksiDropdown();
+                bukaUpdatePermohonan(nomor);
+            };
+            globalAksiDetailBtn.onclick = () => {
+                tutupAksiDropdown();
+                tampilkanDetailPermohonan(nomor);
+            };
+
+            globalAksiDropdownMenu.classList.add('open');
+        }
+
+        document.addEventListener('click', () => {
+            tutupAksiDropdown();
+        });
+
+        window.addEventListener('scroll', () => {
+            tutupAksiDropdown();
+        }, true);
+
+        window.addEventListener('resize', () => {
+            tutupAksiDropdown();
+        });
+
+        async function ubahStatusPermohonan(selectEl) {
+            const nomorPermohonan = selectEl.dataset.nomor;
+            const statusBaru = selectEl.value;
+            selectEl.disabled = true;
+
+            try {
+                const res = await fetch(`${SUPABASE_URL}/${SUPABASE_TABLE}?nomor_permohonan=eq.${encodeURIComponent(nomorPermohonan)}`, {
+                    method: 'PATCH',
+                    headers: {
+                        apikey: SUPABASE_ANON_KEY,
+                        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Content-Type': 'application/json',
+                        Prefer: 'return=minimal'
+                    },
+                    body: JSON.stringify({ status: statusBaru })
+                });
+
+                if (!res.ok) {
+                    throw new Error('Gagal memperbarui status permohonan.');
+                }
+
+                await muatDataPermohonan();
+            } catch (err) {
+                console.error(err);
+                alert('Gagal memperbarui status permohonan. Silakan coba lagi.');
+                selectEl.disabled = false;
+            }
+        }
+
+        async function muatDataPermohonan() {
+            try {
+                const res = await fetch(`${SUPABASE_URL}/${SUPABASE_TABLE}?select=*&order=created_at.desc`, {
+                    headers: {
+                        apikey: SUPABASE_ANON_KEY,
+                        Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+                    }
+                });
+
+                if (!res.ok) {
+                    throw new Error('Gagal mengambil data permohonan dari database.');
+                }
+
+                const semuaData = await res.json();
+
+                dataPermohonanMap = {};
+                semuaData.forEach(row => {
+                    dataPermohonanMap[row.nomor_permohonan] = row;
+                });
+
+                const dataBaru = semuaData.filter(row => kategoriStatus(row.status) === 'baru');
+                const dataProses = semuaData.filter(row => kategoriStatus(row.status) === 'proses');
+                const dataSelesai = semuaData.filter(row => kategoriStatus(row.status) === 'selesai');
+
+                renderTabelPermohonan('baru', dataBaru);
+                renderTabelPermohonan('proses', dataProses);
+                renderTabelPermohonan('selesai', dataSelesai);
+            } catch (err) {
+                console.error(err);
+                ['Baru', 'Proses', 'Selesai'].forEach(suffix => {
+                    document.getElementById(`loading${suffix}`).textContent = 'Gagal memuat data. Silakan muat ulang halaman.';
+                });
+            }
+        }
+
+        // ========== MODAL DETAIL PERMOHONAN (READ ONLY) ==========
+        let dataPermohonanMap = {};
+
+        const LABEL_KOLOM = {
+            nomor_permohonan: 'Nomor Permohonan',
+            created_at: 'Tanggal Pengajuan',
+            nama_pemohon: 'Nama Pemohon',
+            nip: 'NIP',
+            jabatan: 'Jabatan',
+            instansi: 'Instansi',
+            alamat: 'Alamat',
+            email: 'Email',
+            tlp: 'Telepon',
+            nama_kegiatan: 'Nama Kegiatan',
+            tanggal: 'Tanggal Kegiatan',
+            jam: 'Pukul Kegiatan',
+            tempat: 'Tempat Kegiatan',
+            file_upload: 'File Upload',
+            status: 'Status',
+            keterangan: 'Keterangan',
+        };
+
+        const URUTAN_KOLOM = [
+            'nomor_permohonan', 'nama_pemohon', 'nip', 'jabatan', 'instansi', 'alamat',
+            'email', 'tlp', 'nama_kegiatan', 'tanggal', 'jam', 'tempat',
+            'file_upload', 'status', 'keterangan', 'created_at'
+        ];
+
+        const KOLOM_PENGUKUH_AGAMA = [];
+        for (let i = 1; i <= 6; i++) {
+            KOLOM_PENGUKUH_AGAMA.push(`pengukuh_${i}`, `agama_${i}`, `tlp_${i}`);
+        }
+
+        const DAFTAR_AGAMA = ['Islam', 'Kristen Protestan', 'Kristen Khatolik', 'Hindu', 'Budha', 'Kon Fu Chu'];
+
+        function formatTanggalPengajuan(nilai) {
+            if (!nilai) return '-';
+            const d = new Date(nilai);
+            if (isNaN(d.getTime())) return escapeHtml(nilai);
+            return d.toLocaleString('id-ID', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function renderNilaiKolomDetail(kolom, nilai) {
+            if (nilai === null || nilai === undefined || nilai === '') return '-';
+            if (kolom === 'created_at') return formatTanggalPengajuan(nilai);
+            if (kolom === 'tanggal') return formatTanggalKegiatan(nilai);
+            if (kolom === 'status') {
+                const teks = String(nilai);
+                const lower = teks.toLowerCase();
+                let kelas = '';
+                if (lower.includes('selesai') || lower.includes('disetujui') || lower.includes('terbit')) kelas = 'status-selesai';
+                else if (lower.includes('proses') || lower.includes('tunggu')) kelas = 'status-proses';
+                else kelas = 'status-diajukan';
+                return `<span class="status-select ${kelas}" style="cursor:default;">${escapeHtml(teks)}</span>`;
+            }
+            if (kolom === 'file_upload') {
+                const url = String(nilai);
+                if (/^https?:\/\//i.test(url)) {
+                    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Lihat File</a>`;
+                }
+                return escapeHtml(url);
+            }
+            return escapeHtml(nilai);
+        }
+
+        function bangunDataPengukuh(data) {
+            const baris = [];
+            for (let i = 1; i <= 6; i++) {
+                const nama = data[`pengukuh_${i}`];
+                const agama = data[`agama_${i}`];
+                const tlp = data[`tlp_${i}`];
+                const namaKosong = nama === null || nama === undefined || String(nama).trim() === '';
+                const agamaKosong = agama === null || agama === undefined || String(agama).trim() === '';
+                const tlpKosong = tlp === null || tlp === undefined || String(tlp).trim() === '';
+                if (namaKosong && agamaKosong && tlpKosong) continue;
+                baris.push({
+                    nama: namaKosong ? '-' : escapeHtml(String(nama).trim()),
+                    agama: agamaKosong ? '-' : escapeHtml(String(agama).trim()),
+                    tlp: tlpKosong ? '-' : escapeHtml(String(tlp).trim())
+                });
+            }
+            return baris;
+        }
+
+        const modalDetailOverlay = document.getElementById('modalDetailOverlay');
+        const modalDetailClose = document.getElementById('modalDetailClose');
+        const modalDetailTitle = document.getElementById('modalDetailTitle');
+        const dataDetailList = document.getElementById('dataDetailList');
+
+        function tampilkanDetailPermohonan(nomorPermohonan, mode = 'view') {
+            const data = dataPermohonanMap[nomorPermohonan];
+            if (!data) return;
+
+            const kategori = kategoriStatus(data.status);
+            const modeEdit = mode === 'edit';
+            const tampilkanForm = kategori === 'proses' || modeEdit;
+
+            modalDetailTitle.textContent = modeEdit
+                ? `Update Data Pengukuh - ${data.nomor_permohonan}`
+                : `Detail Permohonan - ${data.nomor_permohonan}`;
+            dataDetailList.innerHTML = '';
+
+            const kolomTersedia = URUTAN_KOLOM.filter((k) => Object.prototype.hasOwnProperty.call(data, k));
+            const kolomLain = Object.keys(data).filter((k) => !URUTAN_KOLOM.includes(k) && !KOLOM_PENGUKUH_AGAMA.includes(k));
+            [...kolomTersedia, ...kolomLain].forEach((kolom) => {
+                const item = document.createElement('div');
+                item.className = 'data-detail-item';
+
+                if (kolom === 'status' && kategori === 'proses' && !modeEdit) {
+                    // Status masih "On Proses" -> tampilkan dropdown interaktif agar bisa diubah ke "Disetujui"
+                    const statusNilai = data.status || 'On Proses';
+                    item.innerHTML = `
+                        <div class="data-detail-label">${LABEL_KOLOM[kolom] || kolom}</div>
+                        <div class="data-detail-value">
+                            <select class="status-select status-proses" id="statusSelectModal" data-nomor="${escapeHtml(data.nomor_permohonan)}" onchange="toggleModalPengukuhSection(this)">
+                                <option value="On Proses" ${statusNilai !== 'Disetujui' ? 'selected' : ''}>On Proses</option>
+                                <option value="Disetujui" ${statusNilai === 'Disetujui' ? 'selected' : ''}>Disetujui</option>
+                            </select>
+                        </div>
+                    `;
+                } else if (kolom === 'keterangan' && tampilkanForm) {
+                    // Keterangan bisa diedit manual, dan akan terisi otomatis saat status dipilih "Disetujui"
+                    const keteranganNilai = data.keterangan || '';
+                    item.innerHTML = `
+                        <div class="data-detail-label">${LABEL_KOLOM[kolom] || kolom}</div>
+                        <div class="data-detail-value">
+                            <textarea id="keteranganInputModal" rows="3" placeholder="Keterangan akan terisi otomatis saat status diubah menjadi Disetujui">${escapeHtml(keteranganNilai)}</textarea>
+                        </div>
+                    `;
+                } else {
+                    item.innerHTML = `
+                        <div class="data-detail-label">${LABEL_KOLOM[kolom] || kolom}</div>
+                        <div class="data-detail-value">${renderNilaiKolomDetail(kolom, data[kolom])}</div>
+                    `;
+                }
+                dataDetailList.appendChild(item);
+            });
+
+            if (tampilkanForm) {
+                // Tabel input Pengukuh Sumpah (editable) - muncul di bawah Tanggal Pengajuan
+                const subtitle = document.createElement('div');
+                subtitle.className = 'data-detail-subtitle';
+                subtitle.textContent = 'Data Pengukuh Sumpah';
+                dataDetailList.appendChild(subtitle);
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'detail-pengukuh-table-wrapper';
+                wrapper.id = 'pengukuhInputSection';
+                wrapper.style.display = (modeEdit || data.status === 'Disetujui') ? 'block' : 'none';
+
+                const barisHtml = DAFTAR_AGAMA.map((_, idx) => {
+                    const namaTersimpan = data[`pengukuh_${idx + 1}`] || '';
+                    const agamaTersimpan = data[`agama_${idx + 1}`] || '';
+                    const tlpTersimpan = data[`tlp_${idx + 1}`] || '';
+                    const opsiAgama = DAFTAR_AGAMA
+                        .map((a) => `<option value="${escapeHtml(a)}" ${a === agamaTersimpan ? 'selected' : ''}>${escapeHtml(a)}</option>`)
+                        .join('');
+                    return `
+                        <tr>
+                            <td>${idx + 1}</td>
+                            <td><input type="text" id="pengukuhNama_${idx + 1}" placeholder="Nama Pengukuh" value="${escapeHtml(namaTersimpan)}"></td>
+                            <td>
+                                <select id="pengukuhAgama_${idx + 1}">
+                                    <option value="" ${agamaTersimpan ? '' : 'selected'} disabled>--Pilih Agama--</option>
+                                    ${opsiAgama}
+                                </select>
+                            </td>
+                            <td><input type="text" id="pengukuhTlp_${idx + 1}" placeholder="Telepon/WA" value="${escapeHtml(tlpTersimpan)}"></td>
+                        </tr>
+                    `;
+                }).join('');
+
+                const teksTombol = modeEdit ? 'Simpan Perubahan' : 'Simpan &amp; Setujui Permohonan';
+                const fungsiSimpan = modeEdit ? 'simpanPerubahanPermohonan' : 'simpanDataPengukuh';
+
+                wrapper.innerHTML = `
+                    <table class="detail-pengukuh-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Pengukuh</th>
+                                <th>Agama</th>
+                                <th>Telepon/WA</th>
+                            </tr>
+                        </thead>
+                        <tbody>${barisHtml}</tbody>
+                    </table>
+                    <button type="button" class="btn-simpan-pengukuh" id="btnSimpanPengukuh" onclick="${fungsiSimpan}('${escapeHtml(data.nomor_permohonan)}')">${teksTombol}</button>
+                `;
+                dataDetailList.appendChild(wrapper);
+            } else {
+                const barisPengukuh = bangunDataPengukuh(data);
+                if (barisPengukuh.length > 0) {
+                    const subtitle = document.createElement('div');
+                    subtitle.className = 'data-detail-subtitle';
+                    subtitle.textContent = 'Data Pengukuh Sumpah';
+                    dataDetailList.appendChild(subtitle);
+
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'detail-pengukuh-table-wrapper';
+
+                    const barisHtml = barisPengukuh.map((b, idx) => `
+                        <tr>
+                            <td>${idx + 1}</td>
+                            <td>${b.nama}</td>
+                            <td>${b.agama}</td>
+                            <td>${b.tlp}</td>
+                        </tr>
+                    `).join('');
+
+                    wrapper.innerHTML = `
+                        <table class="detail-pengukuh-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama Pengukuh</th>
+                                    <th>Agama</th>
+                                    <th>Telepon/WA</th>
+                                </tr>
+                            </thead>
+                            <tbody>${barisHtml}</tbody>
+                        </table>
+                    `;
+                    dataDetailList.appendChild(wrapper);
+                }
+            }
+
+            modalDetailOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function bukaUpdatePermohonan(nomorPermohonan) {
+            tampilkanDetailPermohonan(nomorPermohonan, 'edit');
+        }
+
+        function toggleModalPengukuhSection(selectEl) {
+            const wrapper = document.getElementById('pengukuhInputSection');
+            if (wrapper) {
+                wrapper.style.display = selectEl.value === 'Disetujui' ? 'block' : 'none';
+            }
+
+            const keteranganEl = document.getElementById('keteranganInputModal');
+            if (keteranganEl && selectEl.value === 'Disetujui') {
+                const nomor = selectEl.dataset.nomor || '';
+                keteranganEl.value = `Permohonan Pengukuh Sumpah anda dengan Nomor Permohonan : ${nomor} telah di setujui. Segera konfirmasi ke Kantor Kementeria Agama Bangka Barat sebelum pelaksanaan kegiatan jika jadwal kegiatan mengalami perubahan. Terimakasih`;
+            }
+        }
+
+        function kumpulkanPayloadPengukuh() {
+            const payload = {};
+
+            const keteranganEl = document.getElementById('keteranganInputModal');
+            if (keteranganEl) {
+                payload.keterangan = keteranganEl.value.trim() || null;
+            }
+
+            for (let i = 1; i <= 6; i++) {
+                const namaEl = document.getElementById(`pengukuhNama_${i}`);
+                const agamaEl = document.getElementById(`pengukuhAgama_${i}`);
+                const tlpEl = document.getElementById(`pengukuhTlp_${i}`);
+                const namaNilai = namaEl ? namaEl.value.trim() : '';
+                const agamaNilai = agamaEl ? agamaEl.value : '';
+                const tlpNilai = tlpEl ? tlpEl.value.trim() : '';
+
+                // Hanya simpan jika Nama Pengukuh DAN Agama sama-sama terisi.
+                // Jika salah satu kosong, keduanya dianggap tidak diinput.
+                if (namaNilai && agamaNilai) {
+                    payload[`pengukuh_${i}`] = namaNilai;
+                    payload[`agama_${i}`] = agamaNilai;
+                    payload[`tlp_${i}`] = tlpNilai || null;
+                } else {
+                    payload[`pengukuh_${i}`] = null;
+                    payload[`agama_${i}`] = null;
+                    payload[`tlp_${i}`] = null;
+                }
+            }
+
+            return payload;
+        }
+
+        async function simpanDataPengukuh(nomorPermohonan) {
+            const btn = document.getElementById('btnSimpanPengukuh');
+            const payload = { status: 'Disetujui', ...kumpulkanPayloadPengukuh() };
+
+            btn.disabled = true;
+            btn.textContent = 'Menyimpan...';
+
+            try {
+                const res = await fetch(`${SUPABASE_URL}/${SUPABASE_TABLE}?nomor_permohonan=eq.${encodeURIComponent(nomorPermohonan)}`, {
+                    method: 'PATCH',
+                    headers: {
+                        apikey: SUPABASE_ANON_KEY,
+                        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Content-Type': 'application/json',
+                        Prefer: 'return=minimal'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    throw new Error('Gagal menyimpan data pengukuh.');
+                }
+
+                await muatDataPermohonan();
+                closeDetailModal();
+                alert('Permohonan berhasil disetujui dan data pengukuh tersimpan.');
+            } catch (err) {
+                console.error(err);
+                alert('Gagal menyimpan data pengukuh. Silakan coba lagi.');
+                btn.disabled = false;
+                btn.textContent = 'Simpan & Setujui Permohonan';
+            }
+        }
+
+        async function simpanPerubahanPermohonan(nomorPermohonan) {
+            const btn = document.getElementById('btnSimpanPengukuh');
+            const payload = kumpulkanPayloadPengukuh();
+
+            btn.disabled = true;
+            btn.textContent = 'Menyimpan...';
+
+            try {
+                const res = await fetch(`${SUPABASE_URL}/${SUPABASE_TABLE}?nomor_permohonan=eq.${encodeURIComponent(nomorPermohonan)}`, {
+                    method: 'PATCH',
+                    headers: {
+                        apikey: SUPABASE_ANON_KEY,
+                        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Content-Type': 'application/json',
+                        Prefer: 'return=minimal'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    throw new Error('Gagal menyimpan perubahan data.');
+                }
+
+                await muatDataPermohonan();
+                closeDetailModal();
+                alert('Perubahan data berhasil disimpan.');
+            } catch (err) {
+                console.error(err);
+                alert('Gagal menyimpan perubahan data. Silakan coba lagi.');
+                btn.disabled = false;
+                btn.textContent = 'Simpan Perubahan';
+            }
+        }
+
+        function closeDetailModal() {
+            modalDetailOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        modalDetailClose.addEventListener('click', closeDetailModal);
+        modalDetailOverlay.addEventListener('click', (e) => {
+            if (e.target === modalDetailOverlay) closeDetailModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalDetailOverlay.classList.contains('active')) closeDetailModal();
+        });
+
+        muatDataPermohonan();
+    </script>
+
+</body>
+</html>

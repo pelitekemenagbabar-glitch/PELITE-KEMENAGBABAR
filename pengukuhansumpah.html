@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Permohonan Pengukuhan Sumpah | PTSP Kemenag Kab. Bangka Barat</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f4;
+            background: url('bg body.jpg') center/cover no-repeat fixed, #f4f6f4;
+            color: #333;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #1a3c1f url('navbar image.png') center/cover no-repeat;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: #f0f4f0;
+            padding: 4px;
+        }
+
+        .navbar-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffd700;
+            line-height: 1.3;
+        }
+
+        .navbar-title small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.7rem;
+            color: #ffeaa7;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-login-btn {
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(255, 215, 0, 0.55);
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .navbar-login-btn:hover {
+            background: rgba(255, 215, 0, 0.25);
+            border-color: #ffd700;
+            transform: scale(1.08);
+        }
+
+        .navbar-login-btn svg {
+            width: 19px;
+            height: 19px;
+            fill: #ffd700;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            padding: 16px 20px 48px;
+            max-width: 800px;
+            width: 100%;
+            margin: 64px auto 0;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 20px 0 8px;
+        }
+
+        .page-title h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #1a5e2a;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            font-size: 0.95rem;
+            color: #666;
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== FORM CONTAINER ========== */
+        .form-container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+            border: 1px solid #eef2ee;
+            margin-top: 24px;
+            overflow: hidden;
+        }
+
+        .form-container-header {
+            background: #1a5e2a url('navbar image.png') center/cover no-repeat;
+            color: #ffd700;
+            padding: 18px 28px;
+        }
+
+        .form-container-header h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .form-container-header span {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: #ffeaa7;
+            margin-top: 2px;
+        }
+
+        .form-body {
+            padding: 28px;
+        }
+
+        .form-field-group {
+            margin-bottom: 20px;
+        }
+
+        .form-field-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 7px;
+        }
+
+        .form-field-group label .optional-tag {
+            font-weight: 400;
+            font-size: 0.78rem;
+            color: #888;
+        }
+
+        .form-field-group label .required-tag {
+            color: #dc2626;
+        }
+
+        .form-field-group input[type="text"],
+        .form-field-group input[type="email"],
+        .form-field-group input[type="tel"],
+        .form-field-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e0e5e0;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            color: #333;
+            background: #fff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-field-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-field-group input:focus,
+        .form-field-group textarea:focus {
+            outline: none;
+            border-color: #1a5e2a;
+            box-shadow: 0 0 0 3px rgba(26, 94, 42, 0.12);
+        }
+
+        .form-field-group input[readonly] {
+            background: #f4f6f9;
+            color: #5a6b5a;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+
+        /* ========== DATE & TIME PICKER (input trigger) ========== */
+        .form-field-group .picker-input-wrapper {
+            position: relative;
+        }
+
+        .form-field-group .picker-input-wrapper input {
+            cursor: pointer;
+            padding-right: 44px;
+            background: #fff;
+            color: #333;
+            font-weight: 400;
+        }
+
+        .form-field-group .picker-input-wrapper .picker-icon {
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            transform: translateY(-50%);
+            width: 19px;
+            height: 19px;
+            pointer-events: none;
+            color: #1a5e2a;
+        }
+
+        .form-field-group .picker-input-wrapper .picker-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ========== FLATPICKR THEME (hijau-emas Kemenag) ========== */
+        .flatpickr-calendar {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            border-radius: 12px;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
+            border: 1px solid #eef2ee;
+            overflow: hidden;
+        }
+
+        .flatpickr-calendar.arrowTop:before,
+        .flatpickr-calendar.arrowTop:after {
+            display: none;
+        }
+
+        .flatpickr-months {
+            background: #1a5e2a url('navbar image.png') center/cover no-repeat;
+            padding: 10px 0 8px;
+        }
+
+        .flatpickr-months .flatpickr-month {
+            color: #ffd700;
+            fill: #ffd700;
+        }
+
+        .flatpickr-current-month .flatpickr-monthDropdown-months {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .flatpickr-current-month .flatpickr-monthDropdown-months option {
+            color: #333;
+        }
+
+        .flatpickr-current-month input.cur-year {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .flatpickr-months .flatpickr-prev-month,
+        .flatpickr-months .flatpickr-next-month {
+            fill: #ffd700;
+            color: #ffd700;
+        }
+
+        .flatpickr-months .flatpickr-prev-month:hover svg,
+        .flatpickr-months .flatpickr-next-month:hover svg {
+            fill: #ffffff;
+        }
+
+        .flatpickr-weekdays {
+            background: #f4f6f4;
+        }
+
+        span.flatpickr-weekday {
+            color: #1a5e2a;
+            font-weight: 700;
+            background: #f4f6f4;
+        }
+
+        .flatpickr-day.selected,
+        .flatpickr-day.selected:hover,
+        .flatpickr-day.startRange,
+        .flatpickr-day.endRange {
+            background: #1a5e2a;
+            border-color: #1a5e2a;
+            color: #ffd700;
+        }
+
+        .flatpickr-day.today {
+            border-color: #ffd700;
+        }
+
+        .flatpickr-day:hover {
+            background: #eaf3ea;
+        }
+
+        .flatpickr-day.selected:hover {
+            background: #164f24;
+        }
+
+        .flatpickr-time input:hover,
+        .flatpickr-time .flatpickr-am-pm:hover,
+        .flatpickr-time input:focus,
+        .flatpickr-time .flatpickr-am-pm:focus {
+            background: #eaf3ea;
+        }
+
+        .flatpickr-time .flatpickr-time-separator,
+        .flatpickr-time .flatpickr-am-pm {
+            color: #1a5e2a;
+            font-weight: 700;
+        }
+
+        .flatpickr-current-month .numInputWrapper span.arrowUp:after {
+            border-bottom-color: #1a5e2a;
+        }
+
+        .flatpickr-current-month .numInputWrapper span.arrowDown:after {
+            border-top-color: #1a5e2a;
+        }
+
+        .form-field-hint {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* File upload */
+        .file-upload-wrapper {
+            position: relative;
+        }
+
+        .file-upload-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 16px;
+            border: 1.5px dashed #c7d3c7;
+            border-radius: 8px;
+            background: #f8faf8;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .file-upload-box:hover {
+            border-color: #1a5e2a;
+            background: #f0f6f1;
+        }
+
+        .file-upload-box.has-file {
+            border-style: solid;
+            border-color: #1a5e2a;
+            background: #f0f6f1;
+        }
+
+        .file-upload-icon {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: #1a5e2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-upload-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: #ffd700;
+        }
+
+        .file-upload-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-upload-text .file-upload-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #1a5e2a;
+        }
+
+        .file-upload-text .file-upload-sub {
+            font-size: 0.76rem;
+            color: #888;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-upload-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        /* ========== UPLOAD STATUS & FORM MESSAGES ========== */
+        .file-upload-box.uploading {
+            border-color: #c9950c;
+            background: #fffaf0;
+        }
+
+        .file-upload-box.upload-error {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .file-upload-link {
+            color: #1a5e2a;
+            font-weight: 600;
+            word-break: break-all;
+            text-decoration: underline;
+        }
+
+        .form-msg {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .form-msg.show {
+            display: block;
+        }
+
+        .form-msg.error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .form-msg.success {
+            background: #f0f9f1;
+            color: #166534;
+            border: 1px solid #bbf0c4;
+        }
+
+        .btn-submit[disabled],
+        .btn-cancel[disabled] {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* ========== FORM ACTIONS ========== */
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+            padding-top: 20px;
+            border-top: 1px solid #eef2ee;
+        }
+
+        .btn-cancel,
+        .btn-submit {
+            flex: 1;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+            border: none;
+        }
+
+        .btn-cancel {
+            background: #f4f6f9;
+            color: #5a6b5a;
+            border: 1.5px solid #e0e5e0;
+        }
+
+        .btn-cancel:hover {
+            background: #e8ece8;
+        }
+
+        .btn-submit {
+            background: #1a5e2a;
+            color: #ffffff;
+        }
+
+        .btn-submit:hover {
+            background: #164d23;
+            transform: translateY(-1px);
+        }
+
+        /* ========== MODAL LOGIN (sama seperti index.html) ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            background: #1a5e2a url('navbar image.png') center/cover no-repeat;
+            color: #ffd700;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #ffd700;
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 24px;
+            max-height: calc(80vh - 80px);
+            overflow-y: auto;
+        }
+
+        .modal-login {
+            max-width: 420px;
+        }
+
+        .login-role-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            background: #f4f6f9;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .login-role-tab {
+            flex: 1;
+            padding: 10px 8px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: #5a6b5a;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .login-role-tab.active {
+            background: #1a5e2a;
+            color: #ffd700;
+            box-shadow: 0 2px 8px rgba(26, 94, 42, 0.3);
+        }
+
+        .login-role-panel { display: none; }
+        .login-role-panel.active { display: block; }
+
+        .login-field-group {
+            margin-bottom: 16px;
+        }
+
+        .login-field-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .login-field-group input,
+        .login-field-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e0e5e0;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            color: #333;
+            background: #fff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .login-field-group input:focus,
+        .login-field-group select:focus {
+            outline: none;
+            border-color: #1a5e2a;
+            box-shadow: 0 0 0 3px rgba(26, 94, 42, 0.12);
+        }
+
+        .login-field-hint {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .login-field-group.login-field-hidden {
+            display: none;
+        }
+
+        .login-password-wrapper {
+            position: relative;
+        }
+
+        .login-password-wrapper input {
+            padding-right: 42px;
+        }
+
+        .login-password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            padding: 4px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #888;
+            line-height: 0;
+        }
+
+        .login-password-toggle:hover {
+            color: #1a5e2a;
+        }
+
+        .login-password-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .login-password-toggle .icon-eye-off {
+            display: none;
+        }
+
+        .login-password-toggle.showing .icon-eye {
+            display: none;
+        }
+
+        .login-password-toggle.showing .icon-eye-off {
+            display: block;
+        }
+
+        .login-error-msg {
+            font-size: 0.8rem;
+            color: #dc2626;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .login-error-msg.show { display: block; }
+
+        .login-submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1a5e2a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .login-submit-btn:hover {
+            background: #164d23;
+            transform: translateY(-1px);
+        }
+
+        /* ========== MODAL NOTIFIKASI SUKSES ========== */
+        .success-modal {
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .success-modal .modal-body {
+            padding: 36px 30px 30px;
+        }
+
+        .success-check-circle {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #eaf7ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .success-check-circle svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .success-check-circle svg path {
+            stroke: #1a5e2a;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: successDraw 0.5s ease 0.25s forwards;
+        }
+
+        @keyframes successPop {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes successDraw {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .success-modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a5e2a;
+            margin-bottom: 12px;
+        }
+
+        .success-modal-text {
+            font-size: 0.92rem;
+            color: #444;
+            line-height: 1.65;
+            margin-bottom: 6px;
+        }
+
+        .success-modal-nomor {
+            display: inline-block;
+            background: #f4f6f9;
+            border: 1px dashed #c7d3c7;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 700;
+            color: #1a5e2a;
+            letter-spacing: 0.3px;
+            margin: 14px 0 18px;
+        }
+
+        .success-modal-signature {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 22px;
+        }
+
+        .success-modal-btn {
+            width: 100%;
+            padding: 13px;
+            background: #1a5e2a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .success-modal-btn:hover {
+            background: #164d23;
+            transform: translateY(-1px);
+        }
+
+        .success-modal-countdown {
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 12px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 600px) {
+            .navbar-title {
+                font-size: 0.9rem;
+            }
+
+            .navbar-title small {
+                font-size: 0.65rem;
+            }
+
+            .page-title h1 {
+                font-size: 1.4rem;
+            }
+
+            .form-body {
+                padding: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .modal-overlay {
+                align-items: flex-start;
+                padding: 16px;
+                overflow-y: auto;
+            }
+
+            .modal {
+                max-height: 92dvh;
+                margin: 12px 0;
+            }
+
+            .modal-body {
+                max-height: calc(92dvh - 80px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">
+            <img
+                src="logo kemenag.png"
+                alt="Logo Kemenag"
+                class="navbar-logo"
+                onerror="this.style.display='none'"
+            >
+            <span class="navbar-title">
+                PTSP Kemenag
+                <small>Kabupaten Bangka Barat</small>
+            </span>
+        </a>
+
+        <div class="navbar-right">
+            <button class="navbar-login-btn" aria-label="Login" title="Login" onclick="openLoginModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+
+        <div class="page-title">
+            <h1>Form Permohonan Pengukuhan Sumpah</h1>
+            <p>Lengkapi data di bawah ini untuk mengajukan permohonan Pengukuhan Sumpah pada Kemenag Kabupaten Bangka Barat.</p>
+        </div>
+
+        <div class="form-container">
+            <div class="form-container-header">
+                <h2>Data Permohonan</h2>
+                <span>Pastikan seluruh data diisi dengan benar sebelum mengajukan.</span>
+            </div>
+
+            <div class="form-body">
+                <form id="formPengukuhanSumpah" onsubmit="submitPermohonan(event)">
+
+                    <div class="form-msg" id="formMsg"></div>
+
+                    <div class="form-field-group">
+                        <label for="inputNomorPermohonan">Nomor Permohonan</label>
+                        <input type="text" id="inputNomorPermohonan" readonly value="Dibuat otomatis saat permohonan diajukan">
+                        <div class="form-field-hint">Nomor ini dibuat otomatis oleh sistem saat permohonan diajukan (format: PPS-PTSP.tahun-nomor urut).</div>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputNamaPemohon">Nama Pemohon <span class="required-tag">*</span></label>
+                        <input type="text" id="inputNamaPemohon" placeholder="Masukkan nama lengkap pemohon" required>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputNip">NIP <span class="optional-tag">(Opsional)</span></label>
+                        <input type="text" id="inputNip" placeholder="Masukkan NIP jika ada">
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputJabatan">Jabatan <span class="required-tag">*</span></label>
+                        <input type="text" id="inputJabatan" placeholder="Masukkan jabatan pemohon" required>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputInstansi">Nama Instansi Tempat Kerja <span class="required-tag">*</span></label>
+                        <input type="text" id="inputInstansi" placeholder="Masukkan nama instansi tempat kerja" required>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputAlamatInstansi">Alamat Instansi <span class="required-tag">*</span></label>
+                        <textarea id="inputAlamatInstansi" placeholder="Masukkan alamat lengkap instansi" required></textarea>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputEmail">Email Pemohon <span class="required-tag">*</span> <span class="optional-tag">(Notifikasi balasan akan dikirimkan ke alamat Email ini)</span></label>
+                        <input type="email" id="inputEmail" placeholder="contoh@email.com" required>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputTelepon">Nomor Telepon Pemohon <span class="required-tag">*</span></label>
+                        <input type="tel" id="inputTelepon" placeholder="Contoh: 08xxxxxxxxxx" required>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputNamaKegiatan">Nama Kegiatan <span class="required-tag">*</span></label>
+                        <input type="text" id="inputNamaKegiatan" placeholder="Masukkan nama kegiatan pengukuhan sumpah" required>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputTanggalKegiatan">Tanggal Kegiatan <span class="required-tag">*</span></label>
+                        <div class="picker-input-wrapper">
+                            <input type="text" id="inputTanggalKegiatan" placeholder="Pilih tanggal kegiatan" autocomplete="off" required readonly>
+                            <span class="picker-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputPukulKegiatan">Pukul Kegiatan <span class="required-tag">*</span></label>
+                        <div class="picker-input-wrapper">
+                            <input type="text" id="inputPukulKegiatan" placeholder="Pilih pukul kegiatan" autocomplete="off" required readonly>
+                            <span class="picker-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <polyline points="12 7 12 12 16 14"></polyline>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputTempatKegiatan">Tempat Kegiatan <span class="required-tag">*</span></label>
+                        <input type="text" id="inputTempatKegiatan" placeholder="Masukkan lokasi/tempat kegiatan" required>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label for="inputSuratPermohonan">Upload Surat Permohonan dari Instansi Pemohon <span class="required-tag">*</span></label>
+                        <div class="file-upload-wrapper">
+                            <label class="file-upload-box" id="fileUploadBox" for="inputSuratPermohonan">
+                                <span class="file-upload-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg>
+                                </span>
+                                <span class="file-upload-text">
+                                    <span class="file-upload-title" id="fileUploadTitle">Klik untuk memilih file</span>
+                                    <span class="file-upload-sub" id="fileUploadSub">Format PDF, JPG, atau PNG. Maks. 5 MB.</span>
+                                </span>
+                            </label>
+                            <input type="file" id="inputSuratPermohonan" class="file-upload-input" accept=".pdf,.jpg,.jpeg,.png" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="btnCancel" onclick="cancelPermohonan()">Cancel</button>
+                        <button type="submit" class="btn-submit" id="btnSubmit">Ajukan Permohonan</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== MODAL LOGIN ==================== -->
+    <div class="modal-overlay" id="modalLoginOverlay">
+        <div class="modal modal-login">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button class="modal-close" id="modalLoginClose" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="login-role-tabs">
+                    <button type="button" class="login-role-tab active" id="tabPemohon" onclick="switchLoginRole('pemohon')">Pemohon</button>
+                    <button type="button" class="login-role-tab" id="tabKemenag" onclick="switchLoginRole('kemenag')">Kemenag Babar</button>
+                </div>
+
+                <div class="login-error-msg" id="loginErrorMsg"></div>
+
+                <form onsubmit="submitLogin(event)">
+                    <!-- Panel Role: Pemohon -->
+                    <div class="login-role-panel active" id="panelPemohon">
+                        <div class="login-field-group">
+                            <label for="inputKodePermohonan">Kode Permohonan</label>
+                            <input type="text" id="inputKodePermohonan" placeholder="Contoh: PTSP-2026-0001">
+                            <div class="login-field-hint">Masukkan kode permohonan yang Anda terima saat mengajukan layanan.</div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Role: Kemenag Babar -->
+                    <div class="login-role-panel" id="panelKemenag">
+                        <div class="login-field-group">
+                            <label for="selectJabatan">Jabatan</label>
+                            <select id="selectJabatan" onchange="onJabatanChange()">
+                                <option value="">Pilih Jabatan</option>
+                                <option value="kepala_kantor">Kepala Kantor</option>
+                                <option value="administrator">Administrator</option>
+                                <option value="admin_utama">Admin Utama</option>
+                            </select>
+                        </div>
+                        <div class="login-field-group login-field-hidden" id="groupNamaPegawai">
+                            <label for="selectNamaPegawai">Nama Pegawai</label>
+                            <select id="selectNamaPegawai">
+                                <option value="">Pilih Nama Pegawai</option>
+                                <option value="Ahmad Fauzan|198501012010011001">Ahmad Fauzan</option>
+                                <option value="Siti Nurhaliza|198703152011022003">Siti Nurhaliza</option>
+                                <option value="Muhammad Ridwan|199002102015031005">Muhammad Ridwan</option>
+                            </select>
+                        </div>
+                        <div class="login-field-group">
+                            <label for="inputPasswordKemenag">Password</label>
+                            <div class="login-password-wrapper">
+                                <input type="password" id="inputPasswordKemenag" placeholder="Masukkan password" autocomplete="current-password">
+                                <button type="button" class="login-password-toggle" id="togglePasswordKemenag" aria-label="Tampilkan password" onclick="togglePasswordVisibility('inputPasswordKemenag', this)">
+                                    <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-submit-btn">Masuk</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL NOTIFIKASI SUKSES ==================== -->
+    <div class="modal-overlay" id="modalSuccessOverlay">
+        <div class="modal success-modal">
+            <div class="modal-body">
+                <div class="success-check-circle">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 12.5 L9.5 18 L20 6"></path>
+                    </svg>
+                </div>
+                <div class="success-modal-title">Permohonan Berhasil Diajukan!</div>
+                <div class="success-modal-text">
+                    Permohonan anda berhasil diajukan. Mohon menunggu 1x24 jam untuk memproses Permohonan anda. Terimakasih.
+                </div>
+                <div class="success-modal-nomor" id="successModalNomor"></div>
+                <div class="success-modal-signature">— Admin Pelite</div>
+                <button type="button" class="success-modal-btn" id="successModalBtn" onclick="goToIndexNow()">Kembali ke Beranda</button>
+                <div class="success-modal-countdown" id="successModalCountdown"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== KONFIGURASI SUPABASE & CLOUDINARY ==========
+        const SUPABASE_URL = 'https://fefzlznxavwgruiqgsrz.supabase.co/rest/v1/';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZlZnpsem54YXZ3Z3J1aXFnc3J6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2NTE0MjksImV4cCI6MjEwMTIyNzQyOX0.1ANYuQeDfi7_Fa6uMtJsgv212RIm4GV0aEFJ_lraZrY';
+        const SUPABASE_TABLE = 'pengukuhsumpah';
+
+        const CLOUDINARY_CLOUD_NAME = 'cmtaxcys';
+        // PENTING: buat Upload Preset baru di Cloudinary (Settings > Upload > Upload presets > Add upload preset)
+        // dengan Signing Mode = "Unsigned", lalu isi nama presetnya di sini.
+        const CLOUDINARY_UPLOAD_PRESET = 'aset_pelite_upload';
+        const CLOUDINARY_FOLDER = 'aset_pelite';
+
+        // ========== KONFIGURASI EMAILJS (untuk kirim notifikasi ke Email Pemohon) ==========
+        // Daftar gratis di https://www.emailjs.com, hubungkan Email Service, buat Email Template,
+        // lalu isi 3 nilai di bawah ini dengan milik akun EmailJS Anda.
+        const EMAILJS_PUBLIC_KEY = 'jKhiiJkMdSF2DwZqP';
+        const EMAILJS_SERVICE_ID = 'service_1wjya7p';
+        const EMAILJS_TEMPLATE_ID = 'template_fh6vib1';
+
+        if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'GANTI_DENGAN_PUBLIC_KEY_EMAILJS_ANDA') {
+            emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+        }
+
+        const MAX_FILE_SIZE = 1024 * 1024; // 1 MB
+
+        // ========== DATE & TIME PICKER (Tanggal & Pukul Kegiatan) ==========
+        if (typeof flatpickr !== 'undefined' && flatpickr.l10ns && flatpickr.l10ns.id) {
+            flatpickr.localize(flatpickr.l10ns.id);
+        }
+
+        flatpickr('#inputTanggalKegiatan', {
+            altInput: true,
+            altFormat: 'j F Y',
+            dateFormat: 'Y-m-d',
+            minDate: 'today',
+            disableMobile: true,
+            animate: true
+        });
+
+        flatpickr('#inputPukulKegiatan', {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: 'H:i',
+            altInput: true,
+            altFormat: 'H:i',
+            time_24hr: true,
+            minuteIncrement: 5,
+            disableMobile: true
+        });
+
+        // ========== FILE UPLOAD UI ==========
+        const inputSuratPermohonan = document.getElementById('inputSuratPermohonan');
+        const fileUploadBox = document.getElementById('fileUploadBox');
+        const fileUploadTitle = document.getElementById('fileUploadTitle');
+        const fileUploadSub = document.getElementById('fileUploadSub');
+        const formMsg = document.getElementById('formMsg');
+        const btnSubmit = document.getElementById('btnSubmit');
+        const btnCancel = document.getElementById('btnCancel');
+
+        let uploadedFileUrl = null; // menyimpan URL Cloudinary setelah file berhasil diunggah
+        let isFileUploading = false;
+
+        function resetFileUploadBoxDefault() {
+            fileUploadBox.classList.remove('has-file', 'uploading', 'upload-error');
+            fileUploadTitle.textContent = 'Klik untuk memilih file';
+            fileUploadSub.textContent = 'Format PDF, JPG, atau PNG. Akan dikompresi otomatis maks. 1 MB.';
+        }
+
+        inputSuratPermohonan.addEventListener('change', async () => {
+            fileUploadBox.classList.remove('upload-error');
+            uploadedFileUrl = null;
+
+            if (inputSuratPermohonan.files.length === 0) {
+                resetFileUploadBoxDefault();
+                return;
+            }
+
+            const file = inputSuratPermohonan.files[0];
+
+            if (CLOUDINARY_UPLOAD_PRESET === 'GANTI_DENGAN_NAMA_UNSIGNED_PRESET_ANDA') {
+                fileUploadBox.classList.add('upload-error');
+                fileUploadTitle.textContent = 'Gagal mengunggah file';
+                fileUploadSub.textContent = 'Upload preset Cloudinary belum dikonfigurasi.';
+                return;
+            }
+
+            try {
+                isFileUploading = true;
+                btnSubmit.disabled = true;
+
+                // 1. Kompresi file (khusus gambar) agar maksimal 1 MB
+                fileUploadBox.classList.add('uploading');
+                fileUploadBox.classList.remove('has-file');
+                fileUploadTitle.textContent = 'Mengompresi file...';
+                fileUploadSub.textContent = file.name;
+                const preparedFile = await prepareFileForUpload(file);
+
+                // 2. Upload file ke Cloudinary (folder aset_pelite)
+                fileUploadTitle.textContent = 'Mengunggah file...';
+                fileUploadSub.textContent = 'Mohon tunggu sebentar.';
+                const fileUrl = await uploadToCloudinary(preparedFile);
+
+                // 3. Tampilkan URL hasil upload di elemen upload
+                uploadedFileUrl = fileUrl;
+                fileUploadBox.classList.remove('uploading');
+                fileUploadBox.classList.add('has-file');
+                fileUploadTitle.textContent = 'File berhasil diunggah';
+                fileUploadSub.innerHTML = `<a class="file-upload-link" href="${fileUrl}" target="_blank" rel="noopener">${fileUrl}</a>`;
+
+            } catch (err) {
+                console.error(err);
+                uploadedFileUrl = null;
+                fileUploadBox.classList.remove('uploading');
+                fileUploadBox.classList.add('upload-error');
+                fileUploadTitle.textContent = 'Gagal mengunggah file';
+                fileUploadSub.textContent = err.message || file.name;
+            } finally {
+                isFileUploading = false;
+                btnSubmit.disabled = false;
+            }
+        });
+
+        function showFormMsg(type, text) {
+            formMsg.className = 'form-msg show ' + type;
+            formMsg.textContent = text;
+        }
+
+        function hideFormMsg() {
+            formMsg.className = 'form-msg';
+            formMsg.textContent = '';
+        }
+
+        // ========== KOMPRESI GAMBAR (maks. 1 MB) ==========
+        function compressImageFile(file, maxSizeBytes, maxDim = 1920) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxDim || height > maxDim) {
+                            const scale = Math.min(maxDim / width, maxDim / height);
+                            width = Math.round(width * scale);
+                            height = Math.round(height * scale);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        let quality = 0.92;
+                        const tryCompress = () => {
+                            canvas.toBlob((blob) => {
+                                if (!blob) {
+                                    reject(new Error('Gagal mengompresi gambar.'));
+                                    return;
+                                }
+                                if (blob.size <= maxSizeBytes || quality <= 0.3) {
+                                    const newName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+                                    resolve(new File([blob], newName, { type: 'image/jpeg' }));
+                                } else {
+                                    quality -= 0.1;
+                                    tryCompress();
+                                }
+                            }, 'image/jpeg', quality);
+                        };
+                        tryCompress();
+                    };
+                    img.onerror = () => reject(new Error('Gagal memuat gambar untuk dikompresi.'));
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function prepareFileForUpload(file) {
+            const isImage = file.type === 'image/jpeg' || file.type === 'image/jpg' || file.type === 'image/png';
+            if (isImage) {
+                if (file.size <= MAX_FILE_SIZE) {
+                    return file;
+                }
+                return await compressImageFile(file, MAX_FILE_SIZE);
+            }
+            // PDF tidak bisa dikompresi otomatis di browser
+            if (file.size > MAX_FILE_SIZE) {
+                throw new Error('Ukuran file PDF melebihi 1 MB. Silakan kompres PDF terlebih dahulu sebelum diunggah.');
+            }
+            return file;
+        }
+
+        // ========== UPLOAD KE CLOUDINARY ==========
+        async function uploadToCloudinary(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+            formData.append('folder', CLOUDINARY_FOLDER);
+
+            const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`, {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.error?.message || 'Gagal mengunggah file ke Cloudinary.');
+            }
+
+            const data = await res.json();
+            return data.secure_url;
+        }
+
+        // ========== NOMOR PERMOHONAN OTOMATIS (PPS-PTSP.tahun-nomor urut) ==========
+        async function generateNomorPermohonan() {
+            const tahun = new Date().getFullYear();
+            const prefix = `PPS-PTSP.${tahun}-`;
+
+            const res = await fetch(
+                `${SUPABASE_URL}${SUPABASE_TABLE}?select=nomor_permohonan&nomor_permohonan=like.${encodeURIComponent(prefix)}*&order=nomor_permohonan.desc&limit=1`,
+                {
+                    headers: {
+                        apikey: SUPABASE_ANON_KEY,
+                        Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+                    }
+                }
+            );
+
+            if (!res.ok) {
+                throw new Error('Gagal mengambil nomor urut permohonan dari database.');
+            }
+
+            const rows = await res.json();
+            let urut = 1;
+            if (rows.length > 0) {
+                const lastNomor = rows[0].nomor_permohonan;
+                const lastUrut = parseInt(lastNomor.split('-').pop(), 10);
+                if (!isNaN(lastUrut)) {
+                    urut = lastUrut + 1;
+                }
+            }
+
+            const urutStr = String(urut).padStart(3, '0');
+            return `${prefix}${urutStr}`;
+        }
+
+        // ========== SIMPAN DATA KE SUPABASE ==========
+        async function insertPermohonan(payload) {
+            const res = await fetch(`${SUPABASE_URL}${SUPABASE_TABLE}`, {
+                method: 'POST',
+                headers: {
+                    apikey: SUPABASE_ANON_KEY,
+                    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                    'Content-Type': 'application/json',
+                    Prefer: 'return=representation'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.message || 'Gagal menyimpan data permohonan ke database.');
+            }
+
+            return res.json();
+        }
+
+        // ========== KIRIM EMAIL KONFIRMASI KE PEMOHON ==========
+        async function sendConfirmationEmail(payload) {
+            if (typeof emailjs === 'undefined') {
+                throw new Error('SDK EmailJS gagal dimuat.');
+            }
+            if (EMAILJS_PUBLIC_KEY === 'GANTI_DENGAN_PUBLIC_KEY_EMAILJS_ANDA') {
+                throw new Error('EmailJS belum dikonfigurasi.');
+            }
+
+            const pesanLengkap =
+`Yth. ${payload.nama_pemohon},
+
+Permohonan Pengukuhan Sumpah Anda telah kami terima dengan rincian sebagai berikut:
+
+Nomor Permohonan   : ${payload.nomor_permohonan}
+Nama Pemohon       : ${payload.nama_pemohon}
+NIP                : ${payload.nip || '-'}
+Jabatan            : ${payload.jabatan}
+Nama Instansi      : ${payload.instansi}
+Alamat Instansi    : ${payload.alamat}
+Email Pemohon      : ${payload.email}
+Nomor Telepon      : ${payload.tlp}
+Nama Kegiatan      : ${payload.nama_kegiatan}
+Tanggal Kegiatan   : ${payload.tanggal}
+Pukul Kegiatan     : ${payload.jam}
+Tempat Kegiatan    : ${payload.tempat}
+Surat Permohonan   : ${payload.file_upload}
+
+Status: Diajukan
+
+Terimakasih telah menggunakan layanan Pelite Kemenag Bangka Barat. Mohon bersabar, pengajuan anda akan diproses 1x24 jam.
+
+Admin Pelite`;
+
+            const templateParams = {
+                to_email: payload.email,
+                to_name: payload.nama_pemohon,
+                nomor_permohonan: payload.nomor_permohonan,
+                nama_pemohon: payload.nama_pemohon,
+                nip: payload.nip || '-',
+                jabatan: payload.jabatan,
+                instansi: payload.instansi,
+                alamat: payload.alamat,
+                email: payload.email,
+                tlp: payload.tlp,
+                nama_kegiatan: payload.nama_kegiatan,
+                tanggal: payload.tanggal,
+                jam: payload.jam,
+                tempat: payload.tempat,
+                file_upload: payload.file_upload,
+                status: 'Diajukan',
+                message: pesanLengkap
+            };
+
+            await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+        }
+
+        // ========== FORM ACTIONS ==========
+        function cancelPermohonan() {
+            window.location.href = 'index.html';
+        }
+
+        function setFormLoading(isLoading, label) {
+            btnSubmit.disabled = isLoading;
+            btnCancel.disabled = isLoading;
+            btnSubmit.textContent = isLoading ? label : 'Ajukan Permohonan';
+        }
+
+        async function submitPermohonan(e) {
+            e.preventDefault();
+            hideFormMsg();
+
+            const file = inputSuratPermohonan.files[0];
+            if (!file) {
+                showFormMsg('error', 'Silakan pilih file Surat Permohonan terlebih dahulu.');
+                return;
+            }
+
+            if (isFileUploading) {
+                showFormMsg('error', 'File masih dalam proses unggah, mohon tunggu sebentar.');
+                return;
+            }
+
+            if (!uploadedFileUrl) {
+                showFormMsg('error', 'File belum berhasil diunggah. Silakan pilih ulang file Surat Permohonan.');
+                return;
+            }
+
+            try {
+                // 1. Buat Nomor Permohonan otomatis
+                setFormLoading(true, 'Membuat nomor permohonan...');
+                const nomorPermohonan = await generateNomorPermohonan();
+                document.getElementById('inputNomorPermohonan').value = nomorPermohonan;
+
+                // 2. Simpan data ke tabel Supabase (file_upload memakai URL yang sudah diunggah)
+                setFormLoading(true, 'Menyimpan data...');
+                const payload = {
+                    nomor_permohonan: nomorPermohonan,
+                    nama_pemohon: document.getElementById('inputNamaPemohon').value.trim(),
+                    nip: document.getElementById('inputNip').value.trim() || null,
+                    jabatan: document.getElementById('inputJabatan').value.trim(),
+                    instansi: document.getElementById('inputInstansi').value.trim(),
+                    alamat: document.getElementById('inputAlamatInstansi').value.trim(),
+                    email: document.getElementById('inputEmail').value.trim(),
+                    tlp: document.getElementById('inputTelepon').value.trim(),
+                    nama_kegiatan: document.getElementById('inputNamaKegiatan').value.trim(),
+                    tanggal: document.getElementById('inputTanggalKegiatan').value.trim(),
+                    jam: document.getElementById('inputPukulKegiatan').value.trim(),
+                    tempat: document.getElementById('inputTempatKegiatan').value.trim(),
+                    file_upload: uploadedFileUrl,
+                    status: 'Diajukan',
+                    keterangan: null
+                };
+                await insertPermohonan(payload);
+
+                // Kirim email konfirmasi ke Email Pemohon (tidak menghalangi tampilan modal sukses jika gagal)
+                try {
+                    setFormLoading(true, 'Mengirim email konfirmasi...');
+                    await sendConfirmationEmail(payload);
+                } catch (emailErr) {
+                    console.error('Gagal mengirim email konfirmasi:', emailErr);
+                }
+
+                setFormLoading(false);
+                btnSubmit.textContent = 'Ajukan Permohonan';
+                showSuccessModal(nomorPermohonan);
+
+            } catch (err) {
+                console.error(err);
+                showFormMsg('error', err.message || 'Terjadi kesalahan saat menyimpan permohonan. Silakan coba lagi.');
+                setFormLoading(false);
+            }
+        }
+
+        // ========== MODAL NOTIFIKASI SUKSES ==========
+        const modalSuccessOverlay = document.getElementById('modalSuccessOverlay');
+        const successModalNomor = document.getElementById('successModalNomor');
+        const successModalCountdown = document.getElementById('successModalCountdown');
+        let successRedirectTimer = null;
+        let successCountdownInterval = null;
+
+        function goToIndexNow() {
+            clearTimeout(successRedirectTimer);
+            clearInterval(successCountdownInterval);
+            window.location.href = 'index.html';
+        }
+
+        function showSuccessModal(nomorPermohonan) {
+            successModalNomor.textContent = nomorPermohonan;
+            modalSuccessOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            let secondsLeft = 6;
+            successModalCountdown.textContent = `Anda akan diarahkan ke Beranda dalam ${secondsLeft} detik...`;
+            successCountdownInterval = setInterval(() => {
+                secondsLeft -= 1;
+                if (secondsLeft <= 0) {
+                    clearInterval(successCountdownInterval);
+                    return;
+                }
+                successModalCountdown.textContent = `Anda akan diarahkan ke Beranda dalam ${secondsLeft} detik...`;
+            }, 1000);
+
+            successRedirectTimer = setTimeout(goToIndexNow, 6000);
+        }
+
+        // ========== MODAL LOGIN ==========
+        const modalLoginOverlay = document.getElementById('modalLoginOverlay');
+        const modalLoginClose = document.getElementById('modalLoginClose');
+        const loginErrorMsg = document.getElementById('loginErrorMsg');
+        let currentLoginRole = 'pemohon';
+
+        function openLoginModal() {
+            modalLoginOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLoginModal() {
+            modalLoginOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+            loginErrorMsg.classList.remove('show');
+            document.getElementById('inputKodePermohonan').value = '';
+            document.getElementById('selectJabatan').value = '';
+            document.getElementById('inputPasswordKemenag').value = '';
+            document.getElementById('selectNamaPegawai').value = '';
+            document.getElementById('groupNamaPegawai').classList.add('login-field-hidden');
+        }
+
+        function switchLoginRole(role) {
+            currentLoginRole = role;
+            loginErrorMsg.classList.remove('show');
+
+            document.getElementById('tabPemohon').classList.toggle('active', role === 'pemohon');
+            document.getElementById('tabKemenag').classList.toggle('active', role === 'kemenag');
+            document.getElementById('panelPemohon').classList.toggle('active', role === 'pemohon');
+            document.getElementById('panelKemenag').classList.toggle('active', role === 'kemenag');
+        }
+
+        function onJabatanChange() {
+            const jabatan = document.getElementById('selectJabatan').value;
+            const groupNamaPegawai = document.getElementById('groupNamaPegawai');
+            if (jabatan === 'administrator') {
+                groupNamaPegawai.classList.remove('login-field-hidden');
+            } else {
+                groupNamaPegawai.classList.add('login-field-hidden');
+                document.getElementById('selectNamaPegawai').value = '';
+            }
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            btn.classList.toggle('showing', isPassword);
+            btn.setAttribute('aria-label', isPassword ? 'Sembunyikan password' : 'Tampilkan password');
+        }
+
+        function submitLogin(e) {
+            e.preventDefault();
+            loginErrorMsg.classList.remove('show');
+
+            if (currentLoginRole === 'pemohon') {
+                const kode = document.getElementById('inputKodePermohonan').value.trim();
+                if (!kode) {
+                    loginErrorMsg.textContent = 'Kode Permohonan wajib diisi.';
+                    loginErrorMsg.classList.add('show');
+                    return;
+                }
+                // TODO: proses login Pemohon berdasarkan Kode Permohonan (kode)
+            } else {
+                const jabatan = document.getElementById('selectJabatan').value;
+                const namaPegawaiRaw = document.getElementById('selectNamaPegawai').value;
+                const password = document.getElementById('inputPasswordKemenag').value;
+                if (!jabatan) {
+                    loginErrorMsg.textContent = 'Silakan pilih Jabatan.';
+                    loginErrorMsg.classList.add('show');
+                    return;
+                }
+                if (jabatan === 'administrator' && !namaPegawaiRaw) {
+                    loginErrorMsg.textContent = 'Silakan pilih Nama Pegawai.';
+                    loginErrorMsg.classList.add('show');
+                    return;
+                }
+                if (!password) {
+                    loginErrorMsg.textContent = 'Password wajib diisi.';
+                    loginErrorMsg.classList.add('show');
+                    return;
+                }
+
+                // ===== SEMENTARA: validasi hardcode, nanti diganti validasi ke Supabase =====
+                if (password === 'Kenzio2016') {
+                    if (jabatan === 'administrator') {
+                        const [namaPegawai, nipPegawai] = namaPegawaiRaw.split('|');
+                        localStorage.setItem('adminNama', namaPegawai);
+                        localStorage.setItem('adminNip', nipPegawai || '');
+                        window.location.href = 'adminpelite.html';
+                        return;
+                    }
+                    if (jabatan === 'admin_utama') {
+                        localStorage.setItem('adminNama', 'Admin Utama');
+                        localStorage.setItem('adminNip', '-');
+                        window.location.href = 'adminutama.html';
+                        return;
+                    }
+                    if (jabatan === 'kepala_kantor') {
+                        localStorage.setItem('adminNama', 'Kepala Kantor');
+                        localStorage.setItem('adminNip', '-');
+                        window.location.href = 'adminpelite.html';
+                        return;
+                    }
+                }
+
+                loginErrorMsg.textContent = 'Jabatan atau Password salah.';
+                loginErrorMsg.classList.add('show');
+                return;
+                // TODO: proses login Kemenag Babar berdasarkan Jabatan (jabatan) & Password (password) via Supabase
+            }
+
+            closeLoginModal();
+        }
+
+        modalLoginClose.addEventListener('click', closeLoginModal);
+        modalLoginOverlay.addEventListener('click', (e) => {
+            if (e.target === modalLoginOverlay) {
+                closeLoginModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalLoginOverlay.classList.contains('active')) {
+                closeLoginModal();
+            }
+        });
+    </script>
+
+</body>
+</html>

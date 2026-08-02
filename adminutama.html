@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Utama - PTSP Kemenag Kab. Bangka Barat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('bg body.jpg') center/cover no-repeat fixed;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #1a3c1f url('navbar image.png') center/cover no-repeat;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: #f0f4f0;
+            padding: 4px;
+        }
+
+        .navbar-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffd700;
+            line-height: 1.3;
+        }
+
+        .navbar-title small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.7rem;
+            color: #ffeaa7;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        /* ===== Admin Trigger (foto admin) ===== */
+        .admin-trigger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 215, 0, 0.55);
+            border-radius: 999px;
+            padding: 4px 14px 4px 4px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .admin-trigger:hover,
+        .admin-trigger.active {
+            background: rgba(255, 215, 0, 0.18);
+            border-color: #ffd700;
+        }
+
+        .admin-trigger-photo {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #f0f4f0;
+            border: 2px solid #ffd700;
+            flex-shrink: 0;
+        }
+
+        .admin-trigger-name {
+            color: #ffeaa7;
+            font-size: 0.85rem;
+            font-weight: 600;
+            max-width: 120px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .admin-trigger-arrow {
+            width: 12px;
+            height: 12px;
+            fill: #ffd700;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .admin-trigger.active .admin-trigger-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* ===== Popover ===== */
+        .admin-popover {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 260px;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.22s ease;
+            z-index: 1100;
+        }
+
+        .admin-popover.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .admin-popover::before {
+            content: '';
+            position: absolute;
+            top: -7px;
+            right: 22px;
+            width: 14px;
+            height: 14px;
+            background: #ffffff;
+            transform: rotate(45deg);
+            border-radius: 3px 0 0 0;
+        }
+
+        .admin-popover-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 16px;
+            background: #1a5e2a url('navbar image.png') center/cover no-repeat;
+        }
+
+        .admin-popover-photo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffd700;
+            background: #f0f4f0;
+            flex-shrink: 0;
+        }
+
+        .admin-popover-info {
+            min-width: 0;
+        }
+
+        .admin-popover-info .name {
+            color: #ffd700;
+            font-size: 0.95rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .admin-popover-info .nip {
+            color: #ffeaa7;
+            font-size: 0.75rem;
+            margin-top: 2px;
+        }
+
+        .admin-popover-menu {
+            padding: 8px;
+        }
+
+        .admin-popover-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            border: none;
+            background: none;
+            text-align: left;
+            padding: 11px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .admin-popover-item svg {
+            width: 18px;
+            height: 18px;
+            fill: #1a5e2a;
+            flex-shrink: 0;
+        }
+
+        .admin-popover-item:hover {
+            background: #eef6ee;
+        }
+
+        .admin-popover-divider {
+            height: 1px;
+            background: #eef2ee;
+            margin: 4px 0;
+        }
+
+        .admin-popover-item.logout {
+            color: #d64545;
+        }
+
+        .admin-popover-item.logout svg {
+            fill: #d64545;
+        }
+
+        .admin-popover-item.logout:hover {
+            background: #fdeaea;
+        }
+
+        /* ========== WELCOME ========== */
+        .welcome-bar {
+            margin-top: 64px;
+            width: 100%;
+            padding: 20px 24px;
+        }
+
+        .welcome-card {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid #eef2ee;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .welcome-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #eaf5ea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .welcome-card-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: #1a5e2a;
+        }
+
+        .welcome-card h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a5e2a;
+        }
+
+        .welcome-card p {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            padding: 8px 24px 32px;
+            max-width: 1200px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ========== SERVICE STATS (TAB) ========== */
+        .service-stats-section {
+            margin-top: 24px;
+        }
+
+        .service-stats-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .service-stats-heading h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a5e2a;
+        }
+
+        .service-stats-heading span {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .service-stats-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .summary-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 16px 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2ee;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .summary-card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #eaf5ea;
+        }
+
+        .summary-card-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: #1a5e2a;
+        }
+
+        .summary-card .value {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1a5e2a;
+            line-height: 1.2;
+        }
+
+        .summary-card .label {
+            font-size: 0.75rem;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .summary-card.selesai .summary-card-icon {
+            background: #dff3e4;
+        }
+
+        .summary-card.selesai .summary-card-icon svg {
+            fill: #1a8a3f;
+        }
+
+        .summary-card.selesai .value {
+            color: #1a8a3f;
+        }
+
+        .summary-card.proses .summary-card-icon {
+            background: #fdecc8;
+        }
+
+        .summary-card.proses .summary-card-icon svg {
+            fill: #c98a12;
+        }
+
+        .summary-card.proses .value {
+            color: #c98a12;
+        }
+
+        .service-stats-container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2ee;
+            overflow: hidden;
+        }
+
+        .service-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 12px 12px 0;
+            border-bottom: 1px solid #eef2ee;
+            scrollbar-width: thin;
+        }
+
+        .service-tabs::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .service-tabs::-webkit-scrollbar-thumb {
+            background: #cfe0cf;
+            border-radius: 4px;
+        }
+
+        .service-tab-btn {
+            flex: 0 0 auto;
+            border: none;
+            background: #f2f6f2;
+            color: #4a5a4a;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            margin-bottom: -1px;
+            max-width: 260px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .service-tab-btn:hover {
+            background: #e5efe5;
+            color: #1a5e2a;
+        }
+
+        .service-tab-btn.active {
+            background: #1a5e2a;
+            color: #ffd700;
+        }
+
+        .service-stat-panel {
+            padding: 22px 20px 24px;
+        }
+
+        .service-loading-state {
+            padding: 40px 20px;
+            text-align: center;
+            color: #7a8a7a;
+            font-size: 0.9rem;
+        }
+
+        .service-stat-panel h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a5e2a;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .service-stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .service-stat-item {
+            text-align: center;
+            border-radius: 10px;
+            padding: 18px 8px;
+            background: #f6f9f6;
+        }
+
+        .service-stat-item .value {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #1a5e2a;
+        }
+
+        .service-stat-item .label {
+            font-size: 0.75rem;
+            color: #777;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+
+        .service-stat-item.selesai {
+            background: #eaf6ee;
+        }
+
+        .service-stat-item.selesai .value {
+            color: #1a8a3f;
+        }
+
+        .service-stat-item.proses {
+            background: #fff6e6;
+        }
+
+        .service-stat-item.proses .value {
+            color: #c98a12;
+        }
+
+        /* ========== BAR CHART (GRAFIK TAHUNAN) ========== */
+        .service-chart-wrap {
+            margin-top: 22px;
+        }
+
+        .chart-box {
+            background: #f9fbf9;
+            border: 1px solid #eef2ee;
+            border-radius: 12px;
+            padding: 16px 18px 14px;
+        }
+
+        .chart-box-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .chart-box-header h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a5e2a;
+        }
+
+        .chart-year-select {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-year-select label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .chart-year-select select {
+            padding: 7px 12px;
+            border: 1.5px solid #dce5dc;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-family: inherit;
+            color: #1a5e2a;
+            font-weight: 600;
+            background: #ffffff;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .chart-year-select select:focus {
+            outline: none;
+            border-color: #1a5e2a;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 6px;
+            height: 180px;
+        }
+
+        .bar-chart-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+        }
+
+        .bar-chart-fill {
+            width: 100%;
+            max-width: 28px;
+            background: linear-gradient(180deg, #4ade80, #1a5e2a);
+            border-radius: 4px 4px 0 0;
+            transition: height 0.4s ease, filter 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .bar-chart-fill:hover {
+            filter: brightness(1.12);
+            transform: scaleX(1.08);
+        }
+
+        .bar-chart-label {
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 6px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+            .bar-chart-label {
+                font-size: 0.6rem;
+            }
+        }
+
+        /* ========== TABEL RIWAYAT PELAYANAN ========== */
+        .service-history-wrap {
+            margin-top: 22px;
+        }
+
+        .service-history-wrap h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a5e2a;
+            margin-bottom: 12px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            border: 1px solid #dce5dc;
+            border-radius: 10px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+            font-size: 0.82rem;
+        }
+
+        .history-table th,
+        .history-table td {
+            border: 1px solid #dce5dc;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .history-table thead th {
+            background: #1a5e2a;
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        .history-table tbody tr:nth-child(even) {
+            background: #f6f9f6;
+        }
+
+        .history-table tbody tr:hover {
+            background: #eaf5ea;
+        }
+
+        .history-table td.center {
+            text-align: center;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-badge.selesai {
+            background: #dff3e4;
+            color: #1a8a3f;
+        }
+
+        .status-badge.proses {
+            background: #fdecc8;
+            color: #c98a12;
+        }
+
+        /* ========== TOMBOL AKSI (ICON MATA) ========== */
+        .action-cell {
+            text-align: center;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: #eaf5ea;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: #1a5e2a;
+        }
+
+        .action-btn:hover {
+            background: #1a5e2a;
+            transform: scale(1.1);
+        }
+
+        .action-btn:hover svg {
+            fill: #ffd700;
+        }
+
+        /* ========== TOOLTIP GLOBAL (tidak pernah terpotong kontainer) ========== */
+        .global-tooltip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #1a3c1f;
+            color: #ffd700;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 7px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.15s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            z-index: 99999;
+        }
+
+        .global-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #1a3c1f;
+        }
+
+        .global-tooltip.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ========== BERI RUANG AGAR KONTEN TIDAK TERTUTUP FOOTER ========== */
+        .main-content {
+            padding-bottom: 90px;
+        }
+
+        /* ========== STICKY FOOTER ========== */
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1200;
+            background: #F5F5DC;
+            box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60px;
+        }
+
+        .footer-menu-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 6px 22px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background: none;
+            cursor: pointer;
+            color: #1a5e2a;
+            font-family: inherit;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .footer-menu-btn:hover {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.12);
+        }
+
+        .footer-menu-btn.active {
+            border-color: #1a5e2a;
+            background: rgba(26, 94, 42, 0.08);
+        }
+
+        .footer-menu-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: #1a5e2a;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-menu-btn span {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-menu-btn.active svg {
+            transform: rotate(180deg);
+        }
+
+        /* ========== OVERLAY ========== */
+        .menu-sheet-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            z-index: 1250;
+        }
+
+        .menu-sheet-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ========== SLIDE UP MENU SHEET ========== */
+        .menu-sheet {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1300;
+            background: #ffffff;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.2);
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+            padding: 10px 16px calc(76px + env(safe-area-inset-bottom, 0px));
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .menu-sheet.open {
+            transform: translateY(0);
+        }
+
+        .menu-sheet-handle {
+            width: 40px;
+            height: 4px;
+            background: #dce5dc;
+            border-radius: 999px;
+            margin: 4px auto 14px;
+        }
+
+        .menu-sheet-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1a5e2a;
+            margin-bottom: 14px;
+            padding: 0 4px;
+        }
+
+        .menu-sheet-close {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 16px;
+            padding: 12px;
+            border: 1.5px solid #dce5dc;
+            border-radius: 12px;
+            background: #f6f9f6;
+            color: #4a5a4a;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .menu-sheet-close svg {
+            width: 16px;
+            height: 16px;
+            fill: #4a5a4a;
+            transition: fill 0.2s ease;
+        }
+
+        .menu-sheet-close:hover {
+            background: #fdeaea;
+            border-color: #eb5757;
+            color: #d64545;
+        }
+
+        .menu-sheet-close:hover svg {
+            fill: #d64545;
+        }
+
+        .menu-sheet-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .menu-sheet-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 6px;
+            border: 2px solid transparent;
+            background: #f6f9f6;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .menu-sheet-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .menu-sheet-item .icon-wrap,
+        .menu-sheet-item svg,
+        .menu-sheet-item span {
+            transition: background 0.25s ease, fill 0.25s ease, color 0.25s ease;
+        }
+
+        /* ========== WARNA VIBRANT PER TOMBOL MENU ========== */
+        .item-profil .icon-wrap { background: #e3edff; }
+        .item-profil svg { fill: #2f6fed; }
+        .item-profil:hover {
+            background: linear-gradient(135deg, #4d8dff, #2f6fed);
+            border-color: #1d54c9;
+        }
+        .item-profil:hover .icon-wrap { background: rgba(255,255,255,0.22); }
+        .item-profil:hover svg { fill: #ffffff; }
+        .item-profil:hover span { color: #ffffff; }
+
+        .item-pengaturan .icon-wrap { background: #ece3ff; }
+        .item-pengaturan svg { fill: #7c4dff; }
+        .item-pengaturan:hover {
+            background: linear-gradient(135deg, #9d6bff, #7c4dff);
+            border-color: #5a2fd9;
+        }
+        .item-pengaturan:hover .icon-wrap { background: rgba(255,255,255,0.22); }
+        .item-pengaturan:hover svg { fill: #ffffff; }
+        .item-pengaturan:hover span { color: #ffffff; }
+
+        .item-proses:hover {
+            background: linear-gradient(135deg, #5fc8f2, #a06fe8);
+            border-color: #6b57d6;
+        }
+        .item-proses:hover .icon-wrap { background: rgba(255,255,255,0.85); }
+        .item-proses:hover span { color: #ffffff; }
+
+        .item-selesai .icon-wrap { background: #dcf7e3; }
+        .item-selesai svg { fill: #1fa855; }
+        .item-selesai:hover {
+            background: linear-gradient(135deg, #3ed17a, #1fa855);
+            border-color: #0f7d3d;
+        }
+        .item-selesai:hover .icon-wrap { background: rgba(255,255,255,0.22); }
+        .item-selesai:hover svg { fill: #ffffff; }
+        .item-selesai:hover span { color: #ffffff; }
+
+        .item-masuk .icon-wrap { background: #d6f5fa; }
+        .item-masuk svg { fill: #0da9c4; }
+        .item-masuk:hover {
+            background: linear-gradient(135deg, #3fd0e8, #0da9c4);
+            border-color: #0a7f96;
+        }
+        .item-masuk:hover .icon-wrap { background: rgba(255,255,255,0.22); }
+        .item-masuk:hover svg { fill: #ffffff; }
+        .item-masuk:hover span { color: #ffffff; }
+
+        .item-reset .icon-wrap { background: #ffe0df; }
+        .item-reset svg { fill: #eb5757; }
+        .item-reset:hover {
+            background: linear-gradient(135deg, #ff7f7d, #eb5757);
+            border-color: #c73333;
+        }
+        .item-reset:hover .icon-wrap { background: rgba(255,255,255,0.22); }
+        .item-reset:hover svg { fill: #ffffff; }
+        .item-reset:hover span { color: #ffffff; }
+
+        .item-backup .icon-wrap { background: #ffe9d6; }
+        .item-backup svg { fill: #f2892b; }
+        .item-backup:hover {
+            background: linear-gradient(135deg, #ffab5c, #f2892b);
+            border-color: #c96a15;
+        }
+        .item-backup:hover .icon-wrap { background: rgba(255,255,255,0.22); }
+        .item-backup:hover svg { fill: #ffffff; }
+        .item-backup:hover span { color: #ffffff; }
+
+        .item-restore .icon-wrap { background: #ffe0ec; }
+        .item-restore svg { fill: #f0448c; }
+        .item-restore:hover {
+            background: linear-gradient(135deg, #ff6fa8, #f0448c);
+            border-color: #c22468;
+        }
+        .item-restore:hover .icon-wrap { background: rgba(255,255,255,0.22); }
+        .item-restore:hover svg { fill: #ffffff; }
+        .item-restore:hover span { color: #ffffff; }
+
+        .menu-sheet-item:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .menu-sheet-item .icon-wrap {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #eaf5ea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* ========== BADGE NOTIFIKASI: PENGAJUAN BARU ========== */
+        .notif-badge {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffe680, #ffd700);
+            color: #7a5c00;
+            font-size: 0.72rem;
+            font-weight: 900;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 2px #ffffff, 0 2px 6px rgba(0, 0, 0, 0.25);
+            z-index: 5;
+            animation: notifBounce 1.3s ease-in-out infinite, notifPulseRing 1.8s ease-out infinite;
+        }
+
+        @keyframes notifBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        @keyframes notifPulseRing {
+            0% { box-shadow: 0 0 0 2px #ffffff, 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            70% { box-shadow: 0 0 0 2px #ffffff, 0 0 0 8px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 2px #ffffff, 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        .menu-sheet-item svg {
+            width: 18px;
+            height: 18px;
+            fill: #1a5e2a;
+        }
+
+        .icon-spin {
+            fill: none;
+            animation: iconSpin 0.9s linear infinite;
+        }
+
+        .spinner-wrap {
+            background: #f5f7ff;
+        }
+
+        @keyframes iconSpin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .menu-sheet-item span {
+            font-size: 0.66rem;
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .menu-sheet-item.logout .icon-wrap {
+            background: #fdeaea;
+        }
+
+        .menu-sheet-item.logout svg {
+            fill: #d64545;
+        }
+
+        .menu-sheet-item.logout span {
+            color: #d64545;
+        }
+
+        @media (max-width: 380px) {
+            .menu-sheet-grid {
+                gap: 8px;
+            }
+            .menu-sheet-item {
+                padding: 10px 4px;
+            }
+        }
+
+        /* ========== MODAL: PENGAJUAN LAYANAN BARU ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            background: #1a5e2a url('navbar image.png') center/cover no-repeat;
+            color: #ffd700;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #ffd700;
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 24px;
+            max-height: calc(80vh - 80px);
+            overflow-y: auto;
+        }
+
+        .modal-menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-menu-btn {
+            width: 100%;
+            padding: 14px 18px;
+            background: #f4f6f9;
+            border: 1px solid #e8ece8;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 0.95rem;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .modal-menu-btn:hover {
+            background: #1a5e2a;
+            color: #ffffff;
+            border-color: #1a5e2a;
+            transform: translateX(4px);
+        }
+
+        /* ========== BOOTSTRAP 5 STYLE: POSITIONED BADGE ========== */
+        .position-relative {
+            position: relative;
+        }
+
+        .position-absolute {
+            position: absolute;
+        }
+
+        .top-0 {
+            top: 0;
+        }
+
+        .start-100 {
+            left: 100%;
+        }
+
+        .translate-middle {
+            transform: translate(-50%, -50%);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.35em 0.55em;
+            font-size: 0.7rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #fff;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+        }
+
+        .rounded-pill {
+            border-radius: 50rem !important;
+        }
+
+        .bg-danger {
+            background-color: #dc3545 !important;
+        }
+
+        .visually-hidden {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tooltip global: posisi fixed agar tidak pernah terpotong overflow kontainer manapun -->
+    <div class="global-tooltip" id="globalTooltip"></div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">
+            <img
+                src="logo kemenag.png"
+                alt="Logo Kemenag"
+                class="navbar-logo"
+                onerror="this.style.display='none'"
+            >
+            <span class="navbar-title">
+                PTSP Kemenag
+                <small>Kabupaten Bangka Barat</small>
+            </span>
+        </a>
+
+        <div class="navbar-right">
+            <button class="admin-trigger" id="adminTrigger" aria-haspopup="true" aria-expanded="false">
+                <img
+                    src="admin-photo.jpg"
+                    alt="Foto Admin"
+                    class="admin-trigger-photo"
+                    onerror="this.src='https://ui-avatars.com/api/?name=Admin&background=1a5e2a&color=ffd700'"
+                >
+                <span class="admin-trigger-name" id="adminTriggerName">Ahmad Fauzan</span>
+                <svg class="admin-trigger-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+
+            <!-- ===== Popover ===== -->
+            <div class="admin-popover" id="adminPopover">
+                <div class="admin-popover-header">
+                    <img
+                        src="admin-photo.jpg"
+                        alt="Foto Admin"
+                        class="admin-popover-photo"
+                        onerror="this.src='https://ui-avatars.com/api/?name=Admin&background=1a5e2a&color=ffd700'"
+                    >
+                    <div class="admin-popover-info">
+                        <div class="name" id="popoverAdminName">Ahmad Fauzan</div>
+                        <div class="nip" id="popoverAdminNip">NIP. 198501012010011001</div>
+                    </div>
+                </div>
+                <div class="admin-popover-menu">
+                    <a href="#" class="admin-popover-item" id="btnUbahProfil">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        Ubah Profil
+                    </a>
+                    <div class="admin-popover-divider"></div>
+                    <button class="admin-popover-item logout" id="btnLogout">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 13v-2H7V8l-5 4 5 4v-3h9zm3-10H11c-1.1 0-2 .9-2 2v4h2V5h8v14h-8v-4H9v4c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+                        Log Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== WELCOME ==================== -->
+    <div class="welcome-bar">
+        <div class="welcome-card">
+            <div class="welcome-card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <div>
+                <h1>Selamat datang, <span id="welcomeAdminName">Ahmad Fauzan</span></h1>
+                <p>Panel Admin PTSP Kementerian Agama Kabupaten Bangka Barat</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+        <section class="service-stats-section">
+            <div class="service-stats-heading">
+                <h2>Preview Total Pengajuan Layanan</h2>
+                <span>Data sementara &mdash; belum terhubung ke database</span>
+            </div>
+            <div class="service-stats-summary" id="serviceStatsSummary">
+                <!-- Kartu ringkasan total dirender otomatis oleh JavaScript -->
+            </div>
+            <div class="service-stats-container">
+                <div class="service-tabs" id="serviceTabs">
+                    <!-- Tombol tab dirender otomatis oleh JavaScript -->
+                </div>
+                <div class="service-stat-panel" id="serviceStatPanel">
+                    <!-- Panel statistik layanan terpilih dirender otomatis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== STICKY FOOTER ==================== -->
+    <footer class="sticky-footer">
+        <button class="footer-menu-btn" id="footerMenuBtn" aria-haspopup="true" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            <span>Menu</span>
+        </button>
+    </footer>
+
+    <!-- ==================== MODAL: PENGAJUAN LAYANAN BARU ==================== -->
+    <div class="modal-overlay" id="modalPengajuanOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Pengajuan Layanan Baru</h2>
+                <button class="modal-close" id="modalPengajuanClose" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-menu-list">
+                    <button class="modal-menu-btn" onclick="window.location.href='ijintubel.html'">Ijin Belajar dan Tugas Belajar</button>
+                    <button class="modal-menu-btn" onclick="window.location.href='idrumahibadah.html'">Permohonan Id Rumah Ibadah</button>
+                    <button class="modal-menu-btn" onclick="window.location.href='pendirianrumahibadah.html'">Permohonan Pendirian Rumah Ibadah</button>
+                    <button class="modal-menu-btn" onclick="window.location.href='izinponpes.html'">Permohonan Izin Operasional Pondok Pesantren</button>
+                    <button class="modal-menu-btn" onclick="window.location.href='pendirianlpq.html'">Persyaratan Pendirian LPQ</button>
+                    <button class="modal-menu-btn" onclick="window.location.href='syarattpg.html'">Persyaratan TPG Guru</button>
+                    <button class="modal-menu-btn" onclick="window.location.href='pendirianmadrasahdiniyah.html'">Permohonan Izin Pendirian Madrasah Diniyah</button>
+                    <button class="modal-menu-btn" onclick="window.location.href='permohonanidmesjid.html'">Permohonan Nomor ID Masjid/Mushola</button>
+                    <button class="modal-menu-btn" onclick="window.location.href='idmajlistaqlim.html'">Persyaratan ID Majlis Taqlim</button>
+                    <button class="modal-menu-btn" onclick="window.location.href='syaratmutasikabupaten.html'">Permohonan Rekomendasi Mutasi Peserta Didik antar Madrasah/Sekolah Wilayah Kabupaten Kota</button>
+                    <button class="modal-menu-btn" onclick="window.location.href='syaratmutasiprovinsi.html'">Permohonan Rekomendasi Mutasi Peserta Didik antar Madrasah/Sekolah Dalam Provinsi/ Luar Provinsi</button>
+                    <button class="modal-menu-btn">Permohonan Rekomendasi Mutasi Peserta Didik dari Luar Negeri</button>
+                    <button class="modal-menu-btn">Rekomendasi Mutasi Peserta Didik dari SatPen Non Formal dan/atau Informal</button>
+                    <button class="modal-menu-btn">Permohonan Bimbingan Rohaniawan Agama</button>
+                    <button class="modal-menu-btn">Permohonan Pengukuran Arah Kiblat</button>
+                    <button class="modal-menu-btn">Permohonan Khatib dan Imam Shalat</button>
+                    <button class="modal-menu-btn">Pengajuan Surat keterangan Memiliki Ijazah (SKMI)</button>
+                    <button class="modal-menu-btn">Pengajuan Surat Keterangan Pengganti Pengesahan (SKPP)</button>
+                    <button class="modal-menu-btn position-relative" onclick="window.location.href='pengukuhsumpahadmin.html'">
+                        Permohonan Pengukuhan Sumpah
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="badgePengukuhanSumpah" style="display: none;">
+                            <span class="badge-count">0</span>
+                            <span class="visually-hidden">permohonan diajukan</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== OVERLAY ==================== -->
+    <div class="menu-sheet-overlay" id="menuSheetOverlay"></div>
+
+    <!-- ==================== SLIDE UP MENU SHEET ==================== -->
+    <div class="menu-sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="Menu Navigasi">
+        <div class="menu-sheet-handle"></div>
+        <div class="menu-sheet-title">Menu Navigasi</div>
+        <div class="menu-sheet-grid">
+            <a href="#" class="menu-sheet-item item-profil">
+                <div class="icon-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 21V8l7-5 7 5v13h-6v-6h-2v6H5zm2-2h2v-4h6v4h2V9.03L12 5.36 7 9.03V19z"/></svg>
+                </div>
+                <span>Profil Lembaga</span>
+            </a>
+            <a href="#" class="menu-sheet-item item-pengaturan">
+                <div class="icon-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.65c-.11.2-.06.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                </div>
+                <span>Pengaturan Admin</span>
+            </a>
+            <a href="#" class="menu-sheet-item item-masuk" id="btnPengajuanBaru">
+                <div class="icon-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H5V5h14v12zM12 6l4.79 5H14v3h-4v-3H7.21z"/></svg>
+                    <span class="notif-badge" id="badgePengajuanBaruNotif" style="display: none;" data-tooltip="Anda memiliki pengajuan layanan baru, Periksa sekarang..!">!</span>
+                </div>
+                <span>Pengajuan Baru</span>
+            </a>
+            <a href="#" class="menu-sheet-item item-proses">
+                <div class="icon-wrap spinner-wrap">
+                    <svg class="icon-spin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-linecap="round" stroke-width="2.4">
+                        <line x1="12" y1="2.5" x2="12" y2="6.5" stroke="#22b8f5"/>
+                        <line x1="16.83" y1="4.22" x2="14.8" y2="7.66" stroke="#3fa5f2" transform="rotate(30 12 12)"/>
+                        <line x1="16.83" y1="4.22" x2="14.8" y2="7.66" stroke="#5f96ef" transform="rotate(60 12 12)"/>
+                        <line x1="16.83" y1="4.22" x2="14.8" y2="7.66" stroke="#8286ec" transform="rotate(90 12 12)"/>
+                        <line x1="16.83" y1="4.22" x2="14.8" y2="7.66" stroke="#a279e4" transform="rotate(120 12 12)"/>
+                        <line x1="16.83" y1="4.22" x2="14.8" y2="7.66" stroke="#b573dd" transform="rotate(150 12 12)"/>
+                        <line x1="12" y1="2.5" x2="12" y2="6.5" stroke="#c479d8" transform="rotate(180 12 12)"/>
+                        <line x1="16.83" y1="4.22" x2="14.8" y2="7.66" stroke="#cd93e0" transform="rotate(210 12 12)"/>
+                        <line x1="16.83" y1="4.22" x2="14.8" y2="7.66" stroke="#d5ade8" transform="rotate(240 12 12)"/>
+                        <line x1="16.83" y1="4.22" x2="14.8" y2="7.66" stroke="#dfc6ee" transform="rotate(270 12 12)"/>
+                        <line x1="16.83" y1="4.22" x2="14.8" y2="7.66" stroke="#c9def4" transform="rotate(300 12 12)"/>
+                        <line x1="16.83" y1="4.22" x2="14.8" y2="7.66" stroke="#a9e0f5" transform="rotate(330 12 12)"/>
+                    </svg>
+                </div>
+                <span>On Proses</span>
+            </a>
+            <a href="#" class="menu-sheet-item item-selesai">
+                <div class="icon-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <span>Layanan Selesai</span>
+            </a>
+            <a href="#" class="menu-sheet-item item-backup">
+                <div class="icon-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                </div>
+                <span>Back Up</span>
+            </a>
+            <a href="#" class="menu-sheet-item item-reset">
+                <div class="icon-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5V2L8 6l4 4V7c3.31 0 6 2.69 6 6 0 2.97-2.17 5.43-5 5.91v2.02c3.95-.49 7-3.85 7-7.93 0-4.42-3.58-8-8-8zm-6 8c0-1.65.67-3.15 1.76-4.24L6.34 7.34A7.966 7.966 0 004 13c0 4.08 3.05 7.44 7 7.93v-2.02c-2.83-.48-5-2.94-5-5.91z"/></svg>
+                </div>
+                <span>Reset</span>
+            </a>
+            <a href="#" class="menu-sheet-item item-restore">
+                <div class="icon-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 117 7v2a9 9 0 000-18zm-1.5 4v5.25l4.5 2.67.75-1.23-3.75-2.22V7h-1.5z"/></svg>
+                </div>
+                <span>Restore Data</span>
+            </a>
+        </div>
+        <button type="button" class="menu-sheet-close" id="btnCloseMenuSheet">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            <span>Close</span>
+        </button>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // ===== KONFIGURASI SUPABASE =====
+        const SUPABASE_URL = 'https://fefzlznxavwgruiqgsrz.supabase.co/rest/v1';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZlZnpsem54YXZ3Z3J1aXFnc3J6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2NTE0MjksImV4cCI6MjEwMTIyNzQyOX0.1ANYuQeDfi7_Fa6uMtJsgv212RIm4GV0aEFJ_lraZrY';
+        const TABEL_PENGUKUHAN_SUMPAH = 'pengukuhsumpah';
+
+        // Cache data mentah tabel pengukuhsumpah (diambil sekali dari Supabase, dipakai ulang untuk stat/grafik/riwayat)
+        let dataPengukuhanSumpahMentah = null;
+        let pengukuhanSumpahDimuat = false;
+
+        function kategoriStatusPengukuhan(status) {
+            const teks = String(status || '').toLowerCase();
+            if (teks.includes('disetujui') || teks.includes('selesai')) return 'selesai';
+            return 'proses'; // "Diajukan" & "On Proses" dihitung sebagai belum selesai
+        }
+
+        async function muatDataPengukuhanSumpah() {
+            if (pengukuhanSumpahDimuat) return dataPengukuhanSumpahMentah;
+            const endpoint = `${SUPABASE_URL}/${TABEL_PENGUKUHAN_SUMPAH}?select=nomor_permohonan,nama_pemohon,status,created_at&order=created_at.desc`;
+            const res = await fetch(endpoint, {
+                headers: {
+                    apikey: SUPABASE_ANON_KEY,
+                    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                },
+            });
+            if (!res.ok) {
+                throw new Error('Gagal memuat data dari tabel ' + TABEL_PENGUKUHAN_SUMPAH);
+            }
+            dataPengukuhanSumpahMentah = await res.json();
+            pengukuhanSumpahDimuat = true;
+            return dataPengukuhanSumpahMentah;
+        }
+
+        // Hitung ulang total/selesai/proses layanan "Pengukuhan Sumpah" berdasarkan data asli dari Supabase
+        function perbaruiStatistikPengukuhanSumpah(layanan) {
+            const data = dataPengukuhanSumpahMentah || [];
+            layanan.total = data.length;
+            layanan.selesai = data.filter((row) => kategoriStatusPengukuhan(row.status) === 'selesai').length;
+            layanan.proses = layanan.total - layanan.selesai;
+        }
+
+        // ===== SEMENTARA: daftar layanan sesuai modal "Pilih Jenis Layanan" di index.html =====
+        // TODO: ganti total/selesai/proses dengan hasil query Supabase per jenis layanan
+        const daftarLayanan = [
+            { nama: 'Pengukuhan Sumpah', total: 0, selesai: 0, proses: 0, sumberData: 'supabase' },
+            { nama: 'Ijin Belajar dan Tugas Belajar', total: 48, selesai: 35, proses: 13 },
+            { nama: 'Permohonan Id Rumah Ibadah', total: 22, selesai: 18, proses: 4 },
+            { nama: 'Permohonan Pendirian Rumah Ibadah', total: 9, selesai: 5, proses: 4 },
+            { nama: 'Permohonan Izin Operasional Pondok Pesantren', total: 15, selesai: 12, proses: 3 },
+            { nama: 'Persyaratan Pendirian LPQ', total: 27, selesai: 21, proses: 6 },
+            { nama: 'Persyaratan TPG Guru', total: 63, selesai: 50, proses: 13 },
+            { nama: 'Permohonan Izin Pendirian Madrasah Diniyah', total: 11, selesai: 8, proses: 3 },
+            { nama: 'Permohonan Nomor ID Masjid/Mushola', total: 34, selesai: 29, proses: 5 },
+            { nama: 'Persyaratan ID Majlis Taqlim', total: 19, selesai: 14, proses: 5 },
+            { nama: 'Permohonan Rekomendasi Mutasi Peserta Didik antar Madrasah/Sekolah Wilayah Kabupaten Kota', total: 41, selesai: 33, proses: 8 },
+            { nama: 'Permohonan Rekomendasi Mutasi Peserta Didik antar Madrasah/Sekolah Dalam Provinsi/ Luar Provinsi', total: 17, selesai: 12, proses: 5 },
+            { nama: 'Permohonan Rekomendasi Mutasi Peserta Didik dari Luar Negeri', total: 4, selesai: 2, proses: 2 },
+            { nama: 'Rekomendasi Mutasi Peserta Didik dari SatPen Non Formal dan/atau Informal', total: 6, selesai: 4, proses: 2 },
+            { nama: 'Permohonan Bimbingan Rohaniawan Agama', total: 13, selesai: 10, proses: 3 },
+            { nama: 'Permohonan Pengukuran Arah Kiblat', total: 8, selesai: 7, proses: 1 },
+            { nama: 'Permohonan Khatib dan Imam Shalat', total: 25, selesai: 20, proses: 5 },
+            { nama: 'Pengajuan Surat keterangan Memiliki Ijazah (SKMI)', total: 31, selesai: 24, proses: 7 },
+            { nama: 'Pengajuan Surat Keterangan Pengganti Pengesahan (SKPP)', total: 20, selesai: 15, proses: 5 }
+        ];
+
+        let activeLayananIndex = 0;
+        let selectedTahun = new Date().getFullYear();
+
+        // ===== SEMENTARA: generator data dummy grafik bulanan per tahun =====
+        // TODO: ganti dengan hasil query jumlah pengajuan per bulan untuk tahun terpilih dari Supabase
+        const namaBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const tahunSekarang = new Date().getFullYear();
+        const jumlahTahunOpsi = 5;
+        const daftarTahunLayanan = Array.from({ length: jumlahTahunOpsi }, (_, i) => tahunSekarang - i);
+
+        function buatDataBulanan(total, seed, tahun) {
+            // Total layanan sedikit berbeda tiap tahun agar grafik terlihat bervariasi
+            const faktorTahun = 0.6 + (((seed + (tahunSekarang - tahun)) % 5) * 0.1);
+            const totalTahunIni = Math.max(Math.round(total * faktorTahun), 0);
+
+            const bobot = namaBulan.map((_, i) => 1 + ((seed * (i + 3) + tahun) % 7));
+            const totalBobot = bobot.reduce((a, b) => a + b, 0);
+            return namaBulan.map((label, i) => ({
+                label,
+                value: Math.round((bobot[i] / totalBobot) * totalTahunIni)
+            }));
+        }
+
+        function renderBarChart(data) {
+            const maxValue = Math.max(...data.map(d => d.value), 1);
+            return data.map(d => `
+                <div class="bar-chart-col">
+                    <div class="bar-chart-fill" data-tooltip="${d.value} Layanan" style="height: ${Math.max((d.value / maxValue) * 100, 4)}%"></div>
+                    <div class="bar-chart-label">${d.label}</div>
+                </div>
+            `).join('');
+        }
+
+        // ===== SEMENTARA: generator data dummy riwayat pelayanan dari klien =====
+        // TODO: ganti dengan hasil query riwayat pengajuan per layanan dari Supabase
+        const namaKlienContoh = [
+            'Ahmad Fauzan', 'Siti Nurhaliza', 'Muhammad Ridwan', 'Dewi Anggraini', 'Bambang Sutrisno',
+            'Rina Marlina', 'Fajar Setiawan', 'Yuni Astuti', 'Hendra Gunawan', 'Lestari Wulandari'
+        ];
+
+        function buatDataRiwayat(layanan, seed) {
+            const jumlahBaris = 6;
+            const hasil = [];
+            for (let i = 0; i < jumlahBaris; i++) {
+                const idx = (seed * 3 + i * 7) % namaKlienContoh.length;
+                const tanggalHari = 1 + ((seed + i * 5) % 27);
+                const tanggalBulan = 1 + ((seed + i * 2) % 12);
+                const statusSelesai = (seed + i) % 3 !== 0;
+                hasil.push({
+                    kode: `PTSP-${selectedTahun}-${String(1000 + seed * 10 + i).slice(-4)}`,
+                    nama: namaKlienContoh[idx],
+                    tanggal: `${String(tanggalHari).padStart(2, '0')}/${String(tanggalBulan).padStart(2, '0')}/${selectedTahun}`,
+                    status: statusSelesai ? 'Selesai' : 'Dalam Proses'
+                });
+            }
+            return hasil;
+        }
+
+        function renderTabelRiwayat() {
+            const layanan = daftarLayanan[activeLayananIndex];
+            const riwayat = buatDataRiwayat(layanan, activeLayananIndex + 1);
+
+            document.getElementById('tabelRiwayatBody').innerHTML = riwayat.map((r, i) => `
+                <tr>
+                    <td class="center">${i + 1}</td>
+                    <td>${r.kode}</td>
+                    <td>${r.nama}</td>
+                    <td>${layanan.nama}</td>
+                    <td class="center">${r.tanggal}</td>
+                    <td class="center">
+                        <span class="status-badge ${r.status === 'Selesai' ? 'selesai' : 'proses'}">${r.status}</span>
+                    </td>
+                    <td class="action-cell">
+                        <button class="action-btn" type="button" aria-label="Lihat Riwayat Layanan" data-tooltip="Lihat Riwayat Layanan">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Riwayat layanan "Pengukuhan Sumpah" dari data asli tabel pengukuhsumpah, difilter sesuai tahun terpilih
+        function formatTanggalRiwayat(nilai) {
+            const tgl = new Date(nilai);
+            if (isNaN(tgl.getTime())) return '-';
+            return `${String(tgl.getDate()).padStart(2, '0')}/${String(tgl.getMonth() + 1).padStart(2, '0')}/${tgl.getFullYear()}`;
+        }
+
+        function renderTabelRiwayatPengukuhanSumpah() {
+            const layanan = daftarLayanan[activeLayananIndex];
+            const data = (dataPengukuhanSumpahMentah || []).filter((row) => {
+                if (!row.created_at) return false;
+                const tgl = new Date(row.created_at);
+                return !isNaN(tgl.getTime()) && tgl.getFullYear() === selectedTahun;
+            });
+
+            const tbody = document.getElementById('tabelRiwayatBody');
+
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="center" style="padding:24px;color:#7a8a7a;">Belum ada data untuk tahun ${selectedTahun}.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = data.map((row, i) => {
+                const statusTampil = kategoriStatusPengukuhan(row.status) === 'selesai' ? 'Selesai' : 'Dalam Proses';
+                return `
+                    <tr>
+                        <td class="center">${i + 1}</td>
+                        <td>${row.nomor_permohonan || '-'}</td>
+                        <td>${row.nama_pemohon || '-'}</td>
+                        <td>${layanan.nama}</td>
+                        <td class="center">${formatTanggalRiwayat(row.created_at)}</td>
+                        <td class="center">
+                            <span class="status-badge ${statusTampil === 'Selesai' ? 'selesai' : 'proses'}">${statusTampil}</span>
+                        </td>
+                        <td class="action-cell">
+                            <button class="action-btn" type="button" aria-label="Lihat Riwayat Layanan" data-tooltip="Lihat Riwayat Layanan">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function renderServiceSummary() {
+            const summaryContainer = document.getElementById('serviceStatsSummary');
+
+            // Pastikan statistik "Pengukuhan Sumpah" (Supabase) sudah termuat sebelum dijumlahkan ke ringkasan total
+            const layananSupabase = daftarLayanan.find((l) => l.sumberData === 'supabase');
+            if (layananSupabase) {
+                try {
+                    await muatDataPengukuhanSumpah();
+                    perbaruiStatistikPengukuhanSumpah(layananSupabase);
+                } catch (err) {
+                    console.error('Gagal memuat statistik Pengukuhan Sumpah untuk ringkasan:', err);
+                }
+            }
+
+            const totalSeluruh = daftarLayanan.reduce((sum, l) => sum + l.total, 0);
+            const totalSelesai = daftarLayanan.reduce((sum, l) => sum + l.selesai, 0);
+            const totalProses = daftarLayanan.reduce((sum, l) => sum + l.proses, 0);
+
+            summaryContainer.innerHTML = `
+                <div class="summary-card total">
+                    <div class="summary-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                    </div>
+                    <div>
+                        <div class="value">${totalSeluruh}</div>
+                        <div class="label">Total Seluruh Layanan</div>
+                    </div>
+                </div>
+                <div class="summary-card selesai">
+                    <div class="summary-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    </div>
+                    <div>
+                        <div class="value">${totalSelesai}</div>
+                        <div class="label">Total Seluruh Layanan Selesai</div>
+                    </div>
+                </div>
+                <div class="summary-card proses">
+                    <div class="summary-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    </div>
+                    <div>
+                        <div class="value">${totalProses}</div>
+                        <div class="label">Total On Proses</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderChartBulanan() {
+            const layanan = daftarLayanan[activeLayananIndex];
+            const dataBulanan = buatDataBulanan(layanan.total, activeLayananIndex + 1, selectedTahun);
+            document.getElementById('barChartBulanan').innerHTML = renderBarChart(dataBulanan);
+        }
+
+        // Grafik bulanan untuk layanan "Pengukuhan Sumpah" dari data asli tabel pengukuhsumpah (created_at)
+        function renderChartBulananPengukuhanSumpah() {
+            const data = dataPengukuhanSumpahMentah || [];
+            const hitungPerBulan = new Array(12).fill(0);
+            data.forEach((row) => {
+                if (!row.created_at) return;
+                const tgl = new Date(row.created_at);
+                if (isNaN(tgl.getTime()) || tgl.getFullYear() !== selectedTahun) return;
+                hitungPerBulan[tgl.getMonth()] += 1;
+            });
+            const dataBulanan = namaBulan.map((label, i) => ({ label, value: hitungPerBulan[i] }));
+            document.getElementById('barChartBulanan').innerHTML = renderBarChart(dataBulanan);
+        }
+
+        async function renderServiceStats() {
+            const tabsContainer = document.getElementById('serviceTabs');
+            const panel = document.getElementById('serviceStatPanel');
+
+            tabsContainer.innerHTML = daftarLayanan.map((layanan, i) => `
+                <button class="service-tab-btn ${i === activeLayananIndex ? 'active' : ''}" data-index="${i}" title="${layanan.nama}">
+                    ${layanan.nama}
+                </button>
+            `).join('');
+
+            tabsContainer.querySelectorAll('.service-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeLayananIndex = parseInt(btn.dataset.index, 10);
+                    renderServiceStats();
+                });
+            });
+
+            const layanan = daftarLayanan[activeLayananIndex];
+            const pakaiSupabase = layanan.sumberData === 'supabase';
+
+            // Untuk layanan berbasis Supabase: tampilkan loading, ambil data asli, baru hitung statistiknya
+            if (pakaiSupabase) {
+                panel.innerHTML = `<div class="service-loading-state">Memuat data ${layanan.nama}...</div>`;
+                try {
+                    await muatDataPengukuhanSumpah();
+                    perbaruiStatistikPengukuhanSumpah(layanan);
+                } catch (err) {
+                    console.error(err);
+                    panel.innerHTML = `<div class="service-loading-state">Gagal memuat data ${layanan.nama} dari Supabase. Silakan muat ulang halaman.</div>`;
+                    return;
+                }
+            }
+
+            panel.innerHTML = `
+                <h3>${layanan.nama}</h3>
+                <div class="service-stat-row">
+                    <div class="service-stat-item total">
+                        <div class="value">${layanan.total}</div>
+                        <div class="label">Total Layanan</div>
+                    </div>
+                    <div class="service-stat-item selesai">
+                        <div class="value">${layanan.selesai}</div>
+                        <div class="label">Layanan Selesai</div>
+                    </div>
+                    <div class="service-stat-item proses">
+                        <div class="value">${layanan.proses}</div>
+                        <div class="label">Dalam Proses</div>
+                    </div>
+                </div>
+                <div class="service-chart-wrap">
+                    <div class="chart-box">
+                        <div class="chart-box-header">
+                            <h4>Grafik Tahunan (Januari &ndash; Desember)</h4>
+                            <div class="chart-year-select">
+                                <label for="selectTahunLayanan">Tahun Layanan</label>
+                                <select id="selectTahunLayanan">
+                                    ${daftarTahunLayanan.map(t => `<option value="${t}" ${t === selectedTahun ? 'selected' : ''}>${t}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="bar-chart" id="barChartBulanan"></div>
+                    </div>
+                </div>
+                <div class="service-history-wrap">
+                    <h4>Riwayat Pelayanan Klien</h4>
+                    <div class="table-scroll">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th class="center">No</th>
+                                    <th>Kode Permohonan</th>
+                                    <th>Nama Klien</th>
+                                    <th>Jenis Layanan</th>
+                                    <th>Tanggal Pengajuan</th>
+                                    <th>Status</th>
+                                    <th class="center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelRiwayatBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            if (pakaiSupabase) {
+                renderChartBulananPengukuhanSumpah();
+                renderTabelRiwayatPengukuhanSumpah();
+            } else {
+                renderChartBulanan();
+                renderTabelRiwayat();
+            }
+
+            document.getElementById('selectTahunLayanan').addEventListener('change', (e) => {
+                selectedTahun = parseInt(e.target.value, 10);
+                if (pakaiSupabase) {
+                    renderChartBulananPengukuhanSumpah();
+                    renderTabelRiwayatPengukuhanSumpah();
+                } else {
+                    renderChartBulanan();
+                    renderTabelRiwayat();
+                }
+            });
+
+            // Auto-scroll tab aktif agar terlihat
+            const activeTab = tabsContainer.querySelector('.service-tab-btn.active');
+            if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        // ===== Tooltip global (position: fixed) agar selalu tampil paling depan, tidak terpotong overflow =====
+        (function setupGlobalTooltip() {
+            const tooltip = document.getElementById('globalTooltip');
+            let currentTarget = null;
+
+            function positionTooltip(target) {
+                const rect = target.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top - 10;
+                tooltip.style.left = `${x}px`;
+                tooltip.style.top = `${y}px`;
+                tooltip.style.transform = 'translate(-50%, -100%)';
+            }
+
+            document.addEventListener('mouseover', (e) => {
+                const target = e.target.closest('[data-tooltip]');
+                if (!target) return;
+                currentTarget = target;
+                tooltip.textContent = target.getAttribute('data-tooltip');
+                positionTooltip(target);
+                tooltip.classList.add('show');
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!currentTarget) return;
+                const target = e.target.closest('[data-tooltip]');
+                if (target === currentTarget) positionTooltip(currentTarget);
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                const target = e.target.closest('[data-tooltip]');
+                if (!target || target !== currentTarget) return;
+                if (target.contains(e.relatedTarget)) return;
+                currentTarget = null;
+                tooltip.classList.remove('show');
+            });
+
+            window.addEventListener('scroll', () => {
+                if (currentTarget) positionTooltip(currentTarget);
+            }, true);
+        })();
+
+        renderServiceSummary();
+        renderServiceStats();
+
+        // ===== SEMENTARA: data admin diambil dari localStorage (hasil login di index.html) =====
+        // TODO: ganti dengan data session dari Supabase setelah validasi login tersedia
+        (function loadAdminData() {
+            const nama = localStorage.getItem('adminNama') || 'Admin';
+            const nip = localStorage.getItem('adminNip') || '-';
+
+            document.getElementById('adminTriggerName').textContent = nama;
+            document.getElementById('popoverAdminName').textContent = nama;
+            document.getElementById('popoverAdminNip').textContent = nip !== '-' ? `NIP. ${nip}` : 'NIP. -';
+            document.getElementById('welcomeAdminName').textContent = nama;
+
+            const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(nama)}&background=1a5e2a&color=ffd700`;
+            document.querySelectorAll('.admin-trigger-photo, .admin-popover-photo').forEach(img => {
+                img.onerror = function () { this.src = avatarUrl; };
+            });
+        })();
+
+        const adminTrigger = document.getElementById('adminTrigger');
+        const adminPopover = document.getElementById('adminPopover');
+
+        function toggleAdminPopover() {
+            const isOpen = adminPopover.classList.toggle('open');
+            adminTrigger.classList.toggle('active', isOpen);
+            adminTrigger.setAttribute('aria-expanded', isOpen);
+        }
+
+        function closeAdminPopover() {
+            adminPopover.classList.remove('open');
+            adminTrigger.classList.remove('active');
+            adminTrigger.setAttribute('aria-expanded', 'false');
+        }
+
+        adminTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleAdminPopover();
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!adminPopover.contains(e.target) && !adminTrigger.contains(e.target)) {
+                closeAdminPopover();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAdminPopover();
+        });
+
+        document.getElementById('btnUbahProfil').addEventListener('click', (e) => {
+            e.preventDefault();
+            // TODO: arahkan ke halaman ubah profil
+            closeAdminPopover();
+        });
+
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            // TODO: proses logout admin via Supabase (hapus session/token) sebelum redirect
+            localStorage.removeItem('adminNama');
+            localStorage.removeItem('adminNip');
+            window.location.href = 'index.html';
+        });
+
+        // ===== Badge jumlah pengajuan per layanan =====
+        // Daftar badge per layanan: tambahkan entri baru di sini jika tabel Supabase layanan lain sudah tersedia
+        const BADGE_LAYANAN_CONFIG = [
+            { badgeId: 'badgePengukuhanSumpah', tabel: 'pengukuhsumpah', statusFilter: 'Diajukan' },
+        ];
+
+        async function hitungDataStatus(tabel, status) {
+            const endpoint = `${SUPABASE_URL}/${tabel}?select=nomor_permohonan&status=eq.${encodeURIComponent(status)}`;
+            const res = await fetch(endpoint, {
+                headers: {
+                    apikey: SUPABASE_ANON_KEY,
+                    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                },
+            });
+            if (!res.ok) {
+                throw new Error('Gagal mengambil data status dari tabel ' + tabel);
+            }
+            const rows = await res.json();
+            return rows.length;
+        }
+
+        async function updateLayananBadges() {
+            let totalSemuaLayanan = 0;
+            for (const cfg of BADGE_LAYANAN_CONFIG) {
+                const badgeEl = document.getElementById(cfg.badgeId);
+                try {
+                    const jumlah = await hitungDataStatus(cfg.tabel, cfg.statusFilter);
+                    totalSemuaLayanan += jumlah;
+                    if (!badgeEl) continue;
+                    if (jumlah > 0) {
+                        badgeEl.querySelector('.badge-count').textContent = jumlah > 99 ? '99+' : jumlah;
+                        badgeEl.style.display = 'inline-block';
+                    } else {
+                        badgeEl.style.display = 'none';
+                    }
+                } catch (err) {
+                    console.error('Gagal memuat badge layanan', cfg.tabel, err);
+                }
+            }
+
+            // Badge notifikasi pada tombol "Pengajuan Baru": muncul jika ada pengajuan baru dari layanan manapun
+            const notifBadge = document.getElementById('badgePengajuanBaruNotif');
+            if (notifBadge) {
+                notifBadge.style.display = totalSemuaLayanan > 0 ? 'flex' : 'none';
+            }
+        }
+
+        updateLayananBadges();
+
+        // ===== MODAL: PENGAJUAN LAYANAN BARU =====
+        const modalPengajuanOverlay = document.getElementById('modalPengajuanOverlay');
+        const modalPengajuanClose = document.getElementById('modalPengajuanClose');
+        const btnPengajuanBaru = document.getElementById('btnPengajuanBaru');
+
+        function openPengajuanModal() {
+            closeMenuSheet();
+            modalPengajuanOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            updateLayananBadges();
+        }
+
+        function closePengajuanModal() {
+            modalPengajuanOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        btnPengajuanBaru.addEventListener('click', (e) => {
+            e.preventDefault();
+            openPengajuanModal();
+        });
+
+        modalPengajuanClose.addEventListener('click', closePengajuanModal);
+        modalPengajuanOverlay.addEventListener('click', (e) => {
+            if (e.target === modalPengajuanOverlay) closePengajuanModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalPengajuanOverlay.classList.contains('active')) {
+                closePengajuanModal();
+            }
+        });
+
+        // ===== STICKY FOOTER: Slide Up Menu Sheet =====
+        const footerMenuBtn = document.getElementById('footerMenuBtn');
+        const menuSheet = document.getElementById('menuSheet');
+        const menuSheetOverlay = document.getElementById('menuSheetOverlay');
+
+        function openMenuSheet() {
+            menuSheet.classList.add('open');
+            menuSheetOverlay.classList.add('open');
+            footerMenuBtn.classList.add('active');
+            footerMenuBtn.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenuSheet() {
+            menuSheet.classList.remove('open');
+            menuSheetOverlay.classList.remove('open');
+            footerMenuBtn.classList.remove('active');
+            footerMenuBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+
+        function toggleMenuSheet() {
+            if (menuSheet.classList.contains('open')) {
+                closeMenuSheet();
+            } else {
+                openMenuSheet();
+            }
+        }
+
+        footerMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMenuSheet();
+        });
+
+        menuSheetOverlay.addEventListener('click', closeMenuSheet);
+
+        document.getElementById('btnCloseMenuSheet').addEventListener('click', closeMenuSheet);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMenuSheet();
+        });
+    </script>
+
+</body>
+</html>
